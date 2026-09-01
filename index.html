@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>HOMEZO — Furniture &amp; Home Appliances | Furnish Your Way of Living</title>
+<meta name="description" content="HOMEZO — thoughtfully selected furniture and home appliances for modern everyday living. A premium digital showroom."/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&amp;family=Manrope:wght@200..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="assets/tailwind-build.css" rel="stylesheet"/>
+<style>
+  .material-symbols-outlined{ font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24; }
+  .material-symbols-outlined.fill{ font-variation-settings: 'FILL' 1, 'wght' 300, 'GRAD' 0, 'opsz' 24; }
+
+  .hover-zoom-img{ transition: transform 1s cubic-bezier(0.16,1,0.3,1); }
+  .hover-zoom-container:hover .hover-zoom-img{ transform: scale(1.06); }
+
+  .ghost-border{ border: 1px solid rgba(44,47,54,0.1); }
+  .ghost-border-light{ border: 1px solid rgba(253,254,251,0.14); }
+
+  .nav-link{ position: relative; }
+  .nav-link::after{
+    content:''; position:absolute; width:0; height:1px; bottom:-4px; left:0;
+    background-color: currentColor; transition: width .35s cubic-bezier(0.16,1,0.3,1);
+  }
+  .nav-link:hover::after{ width:100%; }
+
+  header.scrolled{ background-color: rgba(26,28,33,0.86); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom-color: rgba(253,254,251,0.08); }
+  header.scrolled .header-inner-shadow{ box-shadow: none; }
+
+  .reveal{ opacity:0; transform: translateY(28px); transition: opacity .9s cubic-bezier(0.16,1,0.3,1), transform .9s cubic-bezier(0.16,1,0.3,1); }
+  .reveal.in{ opacity:1; transform: translateY(0); }
+  .reveal-delay-1{ transition-delay: .1s; }
+  .reveal-delay-2{ transition-delay: .2s; }
+  .reveal-delay-3{ transition-delay: .3s; }
+
+  @media (prefers-reduced-motion: reduce){
+    .reveal{ opacity:1 !important; transform:none !important; transition:none !important; }
+    .hover-zoom-img{ transition:none !important; }
+    html{ scroll-behavior:auto !important; }
+  }
+
+  .no-scrollbar::-webkit-scrollbar{ display:none; }
+  .no-scrollbar{ -ms-overflow-style:none; scrollbar-width:none; }
+
+  .snap-x-mandatory{ scroll-snap-type: x mandatory; }
+  .snap-start{ scroll-snap-align: start; }
+
+  .marquee-track{ animation: marquee 32s linear infinite; }
+  @keyframes marquee{ from{ transform:translateX(0); } to{ transform:translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce){ .marquee-track{ animation:none; } }
+
+  .fade-swap{ transition: opacity .5s ease; }
+
+  input:focus-visible, button:focus-visible, a:focus-visible{
+    outline: 2px solid #C48F63; outline-offset: 3px;
+  }
+
+  .scroll-indicator{ animation: bob 2.4s ease-in-out infinite; }
+  @keyframes bob{ 0%,100%{ transform: translateY(0); } 50%{ transform: translateY(8px); } }
+  @media (prefers-reduced-motion: reduce){ .scroll-indicator{ animation:none; } }
+
+  .hotspot-dot{ box-shadow: 0 0 0 0 rgba(253,254,251,0.5); animation: pulse 2.6s infinite; }
+  @keyframes pulse{
+    0%{ box-shadow: 0 0 0 0 rgba(253,254,251,0.45); }
+    70%{ box-shadow: 0 0 0 12px rgba(253,254,251,0); }
+    100%{ box-shadow: 0 0 0 0 rgba(253,254,251,0); }
+  }
+  @media (prefers-reduced-motion: reduce){ .hotspot-dot{ animation:none; } }
+</style>
+</head>
+<body class="bg-ivory text-deep-graphite font-body-md antialiased selection:bg-warm-walnut selection:text-ivory">
+
+<a class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:bg-ivory focus:text-deep-graphite focus:px-4 focus:py-2 focus:font-label-sm focus:text-label-sm focus:uppercase" href="#main">Skip to content</a>
+
+<!-- ============================================================ HEADER ============================================================ -->
+<header id="site-header" class="fixed top-0 w-full z-50 border-b border-transparent transition-all duration-500 ease-in-out">
+  <div class="flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 max-w-container-max mx-auto">
+    <a class="flex items-center shrink-0" href="#main" aria-label="HOMEZO — home">
+      <img src="assets/homezo-logo.png" alt="HOMEZO — Furniture &amp; Home Appliances" class="h-9 md:h-10 w-auto rounded-sm"/>
+    </a>
+
+    <nav class="hidden md:flex gap-x-10 items-center font-body-md text-label-sm uppercase tracking-wider text-ivory">
+      <a class="nav-link font-semibold" href="#shop-by-space">Furniture</a>
+      <a class="nav-link" href="#appliances">Appliances</a>
+      <a class="nav-link" href="#homezo-edit">Collections</a>
+      <a class="nav-link" href="#philosophy">Our Story</a>
+    </nav>
+
+    <div class="flex items-center gap-2 md:gap-3 text-ivory">
+      <button id="search-toggle" class="p-2 hover:opacity-70 transition-opacity duration-300" aria-label="Search" aria-expanded="false" aria-controls="search-panel">
+        <span class="material-symbols-outlined" aria-hidden="true">search</span>
+      </button>
+      <button id="wishlist-nav-btn" class="p-2 hover:opacity-70 transition-opacity duration-300 hidden sm:inline-flex relative" aria-label="Wishlist">
+        <span class="material-symbols-outlined" aria-hidden="true">favorite_border</span>
+        <span id="wishlist-count" class="hidden absolute -top-0.5 -right-0.5 bg-warm-walnut text-ivory text-[10px] leading-none rounded-full w-4 h-4 items-center justify-center font-bold">0</span>
+      </button>
+      <button class="p-2 hover:opacity-70 transition-opacity duration-300 hidden sm:inline-flex" aria-label="Account">
+        <span class="material-symbols-outlined" aria-hidden="true">person_outline</span>
+      </button>
+      <button id="cart-btn" class="p-2 hover:opacity-70 transition-opacity duration-300 relative" aria-label="Cart">
+        <span class="material-symbols-outlined" aria-hidden="true">shopping_bag</span>
+        <span id="cart-count" class="hidden absolute -top-0.5 -right-0.5 bg-warm-walnut text-ivory text-[10px] leading-none rounded-full w-4 h-4 items-center justify-center font-bold">0</span>
+      </button>
+      <button id="mobile-menu-toggle" class="p-2 md:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+        <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- search panel -->
+  <div id="search-panel" class="hidden border-t border-ivory/10 bg-deep-graphite/95 backdrop-blur-md">
+    <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-6 flex items-center gap-4">
+      <span class="material-symbols-outlined text-ivory/60" aria-hidden="true">search</span>
+      <input type="text" placeholder="Search furniture, appliances, collections…" class="flex-1 bg-transparent border-b border-ivory/30 text-ivory placeholder-ivory/40 font-body-lg text-body-lg py-2 focus:outline-none focus:border-warm-walnut" aria-label="Search HOMEZO"/>
+      <button id="search-close" class="p-2 text-ivory hover:text-warm-walnut" aria-label="Close search"><span class="material-symbols-outlined" aria-hidden="true">close</span></button>
+    </div>
+  </div>
+</header>
+
+<!-- mobile menu -->
+<div id="mobile-menu" class="hidden fixed inset-0 z-[60] bg-deep-graphite md:hidden">
+  <div class="flex justify-between items-center px-margin-mobile py-4">
+    <img src="assets/homezo-logo.png" alt="HOMEZO" class="h-9 w-auto rounded-sm"/>
+    <button id="mobile-menu-close" class="p-2 text-ivory" aria-label="Close menu"><span class="material-symbols-outlined" aria-hidden="true">close</span></button>
+  </div>
+  <nav class="flex flex-col gap-8 px-margin-mobile pt-12 font-display-lg text-headline-md text-ivory">
+    <a href="#shop-by-space" class="mobile-nav-link">Furniture</a>
+    <a href="#appliances" class="mobile-nav-link">Appliances</a>
+    <a href="#homezo-edit" class="mobile-nav-link">Collections</a>
+    <a href="#philosophy" class="mobile-nav-link">Our Story</a>
+  </nav>
+  <div class="flex gap-6 px-margin-mobile mt-16 text-ivory/70 font-label-sm text-label-sm uppercase tracking-wider">
+    <a href="#" class="flex items-center gap-2"><span class="material-symbols-outlined text-lg" aria-hidden="true">favorite_border</span>Wishlist</a>
+    <a href="#" class="flex items-center gap-2"><span class="material-symbols-outlined text-lg" aria-hidden="true">person_outline</span>Account</a>
+  </div>
+</div>
+
+<main id="main">
+
+<!-- ============================================================ 01 — CINEMATIC HERO ============================================================ -->
+<section class="relative w-full h-[100dvh] min-h-[560px] flex items-end overflow-hidden" aria-label="HOMEZO — Furnish your way of living">
+  <div class="absolute inset-0 z-0">
+    <video
+      class="w-full h-full object-cover"
+      autoplay muted loop playsinline
+      poster="assets/hero-poster.jpg"
+      aria-hidden="true">
+      <source src="assets/homezo-hero.mp4" type="video/mp4"/>
+    </video>
+    <!-- cinematic vignette + brand overlay -->
+    <div class="absolute inset-0 bg-deep-graphite/35"></div>
+    <div class="absolute inset-0 bg-gradient-to-t from-deep-graphite/85 via-deep-graphite/10 to-deep-graphite/30"></div>
+    <div class="absolute inset-0" style="background: radial-gradient(120% 90% at 50% 40%, transparent 45%, rgba(26,28,33,0.55) 100%);"></div>
+    <div class="absolute inset-0" style="background: radial-gradient(46% 52% at 100% 100%, rgba(20,21,25,0.98) 0%, rgba(20,21,25,0.75) 45%, transparent 100%);"></div>
+  </div>
+
+  <div class="relative z-10 w-full max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop pb-[13vh] md:pb-[15vh]">
+    <p class="reveal in font-label-sm text-label-sm text-warm-walnut-light uppercase tracking-[0.28em] mb-5">Homezo — Furniture &amp; Home Appliances</p>
+    <h1 class="reveal in font-display-lg text-headline-lg-mobile md:text-display-lg text-ivory max-w-3xl mb-8 leading-tight">FURNISH YOUR<br/>WAY OF LIVING.</h1>
+    <p class="reveal in reveal-delay-1 font-body-lg text-body-lg text-ivory/90 max-w-xl mb-12">Thoughtfully selected furniture and home appliances for modern everyday living.</p>
+    <div class="reveal in reveal-delay-2 flex flex-col sm:flex-row gap-5 sm:gap-6 items-start sm:items-center">
+      <a class="inline-flex items-center justify-center px-8 py-4 bg-warm-walnut text-ivory font-label-sm text-label-sm uppercase tracking-wider hover:bg-warm-walnut-dim transition-colors duration-300" href="#shop-by-space">Explore Collection</a>
+      <a class="inline-flex items-center gap-2 text-ivory font-label-sm text-label-sm uppercase tracking-wider hover:text-warm-walnut-light transition-colors duration-300" href="#philosophy">Discover Homezo <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_forward</span></a>
+    </div>
+  </div>
+
+  <div class="scroll-indicator absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2 text-ivory/70">
+    <span class="w-px h-10 bg-ivory/40"></span>
+    <span class="font-label-sm text-[10px] uppercase tracking-[0.2em]">Scroll</span>
+  </div>
+</section>
+
+<!-- ============================================================ 02 — THE HOMEZO APPROACH ============================================================ -->
+<section id="approach" class="py-section-gap bg-ivory">
+  <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter items-start">
+      <div class="reveal md:col-span-4 mb-12 md:mb-0">
+        <p class="font-label-sm text-label-sm text-outline uppercase tracking-[0.2em] mb-4">The Homezo Approach</p>
+        <h2 class="font-headline-md text-headline-lg-mobile md:text-headline-md text-graphite-slate max-w-sm">DESIGNED FOR EVERYDAY LIVING.</h2>
+        <p class="font-body-md text-body-md text-on-surface-variant mt-6 max-w-sm">Furniture and home essentials selected around comfort, quality, function and modern living.</p>
+      </div>
+      <div class="md:col-span-8 grid grid-cols-1 sm:grid-cols-3 gap-8 md:gap-gutter">
+        <div class="reveal ghost-border p-8 hover:-translate-y-1 transition-transform duration-500 bg-surface-container-lowest">
+          <span class="material-symbols-outlined text-4xl text-warm-walnut mb-6 block font-light" aria-hidden="true">weekend</span>
+          <span class="font-label-sm text-label-sm text-outline mb-2 block">01</span>
+          <h3 class="font-headline-md text-body-lg uppercase tracking-widest mb-4">Comfort</h3>
+          <p class="font-body-md text-sm text-on-surface-variant leading-relaxed">Designed to bring relaxation and ease to everyday life.</p>
+        </div>
+        <div class="reveal reveal-delay-1 ghost-border p-8 hover:-translate-y-1 transition-transform duration-500 bg-surface-container-lowest">
+          <span class="material-symbols-outlined text-4xl text-warm-walnut mb-6 block font-light" aria-hidden="true">workspace_premium</span>
+          <span class="font-label-sm text-label-sm text-outline mb-2 block">02</span>
+          <h3 class="font-headline-md text-body-lg uppercase tracking-widest mb-4">Quality</h3>
+          <p class="font-body-md text-sm text-on-surface-variant leading-relaxed">Crafted with premium materials and lasting care.</p>
+        </div>
+        <div class="reveal reveal-delay-2 ghost-border p-8 hover:-translate-y-1 transition-transform duration-500 bg-surface-container-lowest">
+          <span class="material-symbols-outlined text-4xl text-warm-walnut mb-6 block font-light" aria-hidden="true">diamond</span>
+          <span class="font-label-sm text-label-sm text-outline mb-2 block">03</span>
+          <h3 class="font-headline-md text-body-lg uppercase tracking-widest mb-4">Value</h3>
+          <p class="font-body-md text-sm text-on-surface-variant leading-relaxed">Timeless design with thoughtful function, always.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 03 — SHOP BY SPACE ============================================================ -->
+<section id="shop-by-space" class="py-section-gap bg-surface-container-low">
+  <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+    <div class="reveal text-center mb-16">
+      <p class="font-label-sm text-label-sm text-warm-walnut-dim uppercase tracking-[0.2em] mb-3">Explore The Range</p>
+      <h2 class="font-headline-md text-headline-lg-mobile md:text-headline-md text-graphite-slate uppercase tracking-widest">Shop by Space</h2>
+    </div>
+    <div class="reveal grid grid-cols-1 md:grid-cols-12 gap-4 h-auto md:h-[620px]">
+      <!-- Dominant -->
+      <a href="#" class="md:col-span-8 md:row-span-2 relative group hover-zoom-container overflow-hidden cursor-pointer min-h-[320px] block focus-visible:ring-2 focus-visible:ring-warm-walnut">
+        <img class="w-full h-full object-cover hover-zoom-img" alt="A spacious, impeccably styled modern living room with a large cream modular sectional sofa on a textured rug, warm walnut coffee table and layered architectural lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBG6D-EXXfivHJ7YBuviXkPbC-gYEDMam_1Ko_4O0iJdgDtwh4q7x-_LKYr8dTE6mn9ZNm_P7QC-sxkDugJlUgoWIJaOA2PE88ts2qvR4NlzuJTsTVOav86eFzJKLmBysUlbQcytsc0kbKs_7n9A0DKTxPMCmJ34mwcQwJm6atLnmW_3NuhIHthGb4YYgrwh3BUg-HWJCrojxAB0JTehzCjsUkffu_6u_nilYN93V823ft7XNxqhmVl" loading="lazy"/>
+        <div class="absolute inset-0 bg-gradient-to-t from-deep-graphite/80 via-transparent to-transparent"></div>
+        <div class="absolute bottom-8 left-8 text-ivory">
+          <h3 class="font-headline-md text-headline-md mb-2">LIVING ROOM</h3>
+          <span class="font-label-sm text-label-sm uppercase tracking-wider flex items-center gap-2 group-hover:text-warm-walnut transition-colors">Explore <span class="material-symbols-outlined text-sm" aria-hidden="true">arrow_forward</span></span>
+        </div>
+      </a>
+      <!-- Bedroom -->
+      <a href="#" class="md:col-span-4 relative group hover-zoom-container overflow-hidden cursor-pointer min-h-[200px] block focus-visible:ring-2 focus-visible:ring-warm-walnut">
+        <img class="w-full h-full object-cover hover-zoom-img" alt="A serene minimalist master bedroom with a low-profile upholstered bed, crisp white linens and brass bedside lamps." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAodlDt8uKNX0DVtmuTbNV0YL3OlUqEvO8QfpBCx160k9GdsUMTR-TE0BRBUPSVab4Teh8jQN2kUjp8wUqwcdMdKi5umfKSYdIO5ZB1wF-bn-w7lPLJapebHVElsVUiIe_PvIirI0QlNSqLEeuorI_6yNsUkqoNt3I1ly3dmc9Ji1DjGg9Yw-H91e-lFfOcWaLzWXAnaf4y2G603QUPGc0Wz9fvob2v6huhZfw_oNGzXf-CzVnmD3Ku" loading="lazy"/>
+        <div class="absolute inset-0 bg-gradient-to-t from-deep-graphite/70 to-transparent"></div>
+        <div class="absolute bottom-6 left-6 text-ivory">
+          <h3 class="font-headline-md text-body-lg uppercase tracking-widest mb-1">Bedroom</h3>
+          <span class="font-label-sm text-xs uppercase tracking-wider flex items-center gap-1 opacity-0 group-hover:opacity-100 transform translate-y-2 group-hover:translate-y-0 transition-all">Explore <span class="material-symbols-outlined text-[10px]" aria-hidden="true">arrow_forward</span></span>
+        </div>
+      </a>
+      <!-- Dining -->
+      <a href="#" class="md:col-span-2 relative group hover-zoom-container overflow-hidden cursor-pointer min-h-[200px] block focus-visible:ring-2 focus-visible:ring-warm-walnut">
+        <img class="w-full h-full object-cover hover-zoom-img" alt="A chic modern dining area with a round dark wood table, upholstered chairs and a statement pendant light." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBNEAhN6uM2zqHDHtAZzJ5zPHn8t0AaG8BF9Y4M3IDM2kF7l8EpxVvfza-njhMfpjrEcTxJtVLf_SSjm0cP8Lk7pPhp3SO6GxQLGpzVh5K2YrR-Lq0rV2y5QsNFAnoBJC3SMoNs6VKU08lkeLtM0K-17Rz7Ox6rmcI0CmaLIe0394hI_cFFFh_PfxZN0qZYxwJJNLjK4LcnQNjPXpzNhxrkIGPTORNvbHXwnts4nq05uJ-LKWPX09gG" loading="lazy"/>
+        <div class="absolute inset-0 bg-gradient-to-t from-deep-graphite/70 to-transparent"></div>
+        <div class="absolute bottom-6 left-6 text-ivory">
+          <h3 class="font-headline-md text-body-lg uppercase tracking-widest mb-1">Dining</h3>
+          <span class="font-label-sm text-xs uppercase tracking-wider flex items-center gap-1 opacity-0 group-hover:opacity-100 transform translate-y-2 group-hover:translate-y-0 transition-all">Explore <span class="material-symbols-outlined text-[10px]" aria-hidden="true">arrow_forward</span></span>
+        </div>
+      </a>
+      <!-- Home Office -->
+      <a href="#" class="md:col-span-2 relative group hover-zoom-container overflow-hidden cursor-pointer min-h-[200px] block focus-visible:ring-2 focus-visible:ring-warm-walnut">
+        <img class="w-full h-full object-cover hover-zoom-img" alt="A minimalist home office with a sleek walnut desk, ergonomic chair and floating shelves against a moody dark wall." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAGJVhmHlDrESm7G0lPmvqvjYUauuvZjAhVU8RT3C8J_4aAoW4X5orEh4Xj5QAIJu1SIQujqvr0PIgRai3LgJXyetk5hAaRlMcAgtHEjYDn2f_HW9uI2FlfHZIVH8tFi3x63b1m4ssRKVg9PlailvGTBOXehQhkf3CU5pac37NnVAFtlOsK6_obcaMb1jwpqfn41zuZH59itehAWHEvBo7uCcnv8UOIuB3q9F20onptgRPE5-yme1F0" loading="lazy"/>
+        <div class="absolute inset-0 bg-gradient-to-t from-deep-graphite/70 to-transparent"></div>
+        <div class="absolute bottom-6 left-6 text-ivory">
+          <h3 class="font-headline-md text-body-lg uppercase tracking-widest mb-1">Home Office</h3>
+          <span class="font-label-sm text-xs uppercase tracking-wider flex items-center gap-1 opacity-0 group-hover:opacity-100 transform translate-y-2 group-hover:translate-y-0 transition-all">Explore <span class="material-symbols-outlined text-[10px]" aria-hidden="true">arrow_forward</span></span>
+        </div>
+      </a>
+      <!-- Appliances -->
+      <a href="#appliances" class="md:col-span-4 relative group hover-zoom-container overflow-hidden cursor-pointer min-h-[200px] block focus-visible:ring-2 focus-visible:ring-warm-walnut">
+        <img class="w-full h-full object-cover hover-zoom-img" alt="A sophisticated dark modern kitchen with integrated appliances and warm architectural lighting." src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?q=80&w=1200&auto=format&fit=crop" loading="lazy"/>
+        <div class="absolute inset-0 bg-gradient-to-t from-deep-graphite/75 to-transparent"></div>
+        <div class="absolute bottom-6 left-6 text-ivory">
+          <h3 class="font-headline-md text-body-lg uppercase tracking-widest mb-1">Appliances</h3>
+          <span class="font-label-sm text-xs uppercase tracking-wider flex items-center gap-1 opacity-0 group-hover:opacity-100 transform translate-y-2 group-hover:translate-y-0 transition-all">Explore <span class="material-symbols-outlined text-[10px]" aria-hidden="true">arrow_forward</span></span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 04 — THE HOMEZO EDIT ============================================================ -->
+<section id="homezo-edit" class="py-section-gap bg-ivory overflow-hidden">
+  <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+    <div class="reveal grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-16 items-center">
+      <div class="md:col-span-7 relative overflow-hidden min-h-[340px] md:min-h-[560px] bg-surface-container">
+        <img id="edit-image" src="https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?q=80&w=1400&auto=format&fit=crop" alt="Luna Sofa, a curved three-seater sofa in a neutral upholstered fabric, shown in a minimalist interior." class="w-full h-full object-cover fade-swap" loading="lazy"/>
+      </div>
+      <div class="md:col-span-5">
+        <div class="flex items-center justify-between mb-8">
+          <p class="font-label-sm text-label-sm text-outline uppercase tracking-[0.2em]">The Homezo Edit</p>
+          <div class="flex items-center gap-4 font-label-sm text-label-sm text-outline">
+            <span id="edit-counter">01 / 04</span>
+            <div class="flex gap-2">
+              <button id="edit-prev" class="w-8 h-8 flex items-center justify-center ghost-border hover:border-warm-walnut hover:text-warm-walnut transition-colors" aria-label="Previous edit"><span class="material-symbols-outlined text-base" aria-hidden="true">arrow_back</span></button>
+              <button id="edit-next" class="w-8 h-8 flex items-center justify-center ghost-border hover:border-warm-walnut hover:text-warm-walnut transition-colors" aria-label="Next edit"><span class="material-symbols-outlined text-base" aria-hidden="true">arrow_forward</span></button>
+            </div>
+          </div>
+        </div>
+        <h3 id="edit-name" class="font-headline-md text-headline-md text-graphite-slate mb-2">Luna Sofa</h3>
+        <p id="edit-category" class="font-label-sm text-label-sm text-warm-walnut-dim uppercase tracking-wider mb-6">3 Seater · Living Room</p>
+        <p id="edit-desc" class="font-body-md text-body-md text-on-surface-variant mb-8 max-w-sm">A perfect balance of comfort and contemporary design, upholstered in a durable performance weave.</p>
+        <p id="edit-price" class="font-headline-md text-headline-md text-graphite-slate mb-8">₹68,900</p>
+        <a href="#" class="inline-flex items-center gap-2 font-label-sm text-label-sm uppercase tracking-wider text-graphite-slate border-b border-graphite-slate pb-1 hover:text-warm-walnut hover:border-warm-walnut transition-colors">View Product <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_forward</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 05 — BEST SELLERS ============================================================ -->
+<section id="best-sellers" class="py-section-gap bg-surface-container-low">
+  <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+    <div class="reveal flex items-end justify-between mb-14 gap-6 flex-wrap">
+      <div>
+        <p class="font-label-sm text-label-sm text-warm-walnut-dim uppercase tracking-[0.2em] mb-3">Most Loved</p>
+        <h2 class="font-headline-md text-headline-lg-mobile md:text-headline-md text-graphite-slate uppercase tracking-widest">Best Sellers</h2>
+      </div>
+      <a href="#" class="font-label-sm text-label-sm uppercase tracking-wider text-graphite-slate border-b border-graphite-slate pb-1 hover:text-warm-walnut hover:border-warm-walnut transition-colors">View All</a>
+    </div>
+
+    <div class="flex md:grid md:grid-cols-4 gap-6 md:gap-gutter overflow-x-auto no-scrollbar snap-x-mandatory -mx-margin-mobile px-margin-mobile md:mx-0 md:px-0">
+      <!-- Product 1 -->
+      <article class="reveal product-card group relative shrink-0 w-[78vw] sm:w-[42vw] md:w-auto snap-start" data-name="Vera Armchair" data-price="₹24,900" data-category="Living Room" data-image="https://images.unsplash.com/photo-1550254478-ead40cc54513?q=80&w=900&auto=format&fit=crop">
+        <div class="relative overflow-hidden bg-surface-container aspect-[4/5] hover-zoom-container">
+          <img src="https://images.unsplash.com/photo-1550254478-ead40cc54513?q=80&w=900&auto=format&fit=crop" alt="Vera Armchair, a curved upholstered lounge chair with slim wooden legs." class="w-full h-full object-cover hover-zoom-img" loading="lazy"/>
+          <button class="wishlist-btn absolute top-4 right-4 w-9 h-9 rounded-full bg-ivory/90 flex items-center justify-center hover:bg-ivory transition-colors" aria-label="Add Vera Armchair to wishlist" aria-pressed="false">
+            <span class="material-symbols-outlined text-graphite-slate text-lg" aria-hidden="true">favorite_border</span>
+          </button>
+          <button class="quick-view-btn absolute left-0 right-0 bottom-0 translate-y-full group-hover:translate-y-0 transition-transform duration-400 bg-deep-graphite/90 text-ivory font-label-sm text-label-sm uppercase tracking-widest py-3 text-center">Quick View</button>
+        </div>
+        <div class="mt-5">
+          <h3 class="font-headline-md text-body-lg text-graphite-slate mb-1">Vera Armchair</h3>
+          <p class="font-label-sm text-xs text-outline uppercase tracking-wider mb-2">Living Room</p>
+          <p class="font-body-md text-body-md text-graphite-slate">₹24,900</p>
+        </div>
+      </article>
+
+      <!-- Product 2 -->
+      <article class="reveal reveal-delay-1 product-card group relative shrink-0 w-[78vw] sm:w-[42vw] md:w-auto snap-start" data-name="Aura Coffee Table" data-price="₹18,900" data-category="Living Room" data-image="https://images.unsplash.com/photo-1519710164239-da123dc03ef4?q=80&w=900&auto=format&fit=crop">
+        <div class="relative overflow-hidden bg-surface-container aspect-[4/5] hover-zoom-container">
+          <img src="https://images.unsplash.com/photo-1519710164239-da123dc03ef4?q=80&w=900&auto=format&fit=crop" alt="Aura Coffee Table, a round walnut coffee table with tapered legs." class="w-full h-full object-cover hover-zoom-img" loading="lazy"/>
+          <button class="wishlist-btn absolute top-4 right-4 w-9 h-9 rounded-full bg-ivory/90 flex items-center justify-center hover:bg-ivory transition-colors" aria-label="Add Aura Coffee Table to wishlist" aria-pressed="false">
+            <span class="material-symbols-outlined text-graphite-slate text-lg" aria-hidden="true">favorite_border</span>
+          </button>
+          <button class="quick-view-btn absolute left-0 right-0 bottom-0 translate-y-full group-hover:translate-y-0 transition-transform duration-400 bg-deep-graphite/90 text-ivory font-label-sm text-label-sm uppercase tracking-widest py-3 text-center">Quick View</button>
+        </div>
+        <div class="mt-5">
+          <h3 class="font-headline-md text-body-lg text-graphite-slate mb-1">Aura Coffee Table</h3>
+          <p class="font-label-sm text-xs text-outline uppercase tracking-wider mb-2">Living Room</p>
+          <p class="font-body-md text-body-md text-graphite-slate">₹18,900</p>
+        </div>
+      </article>
+
+      <!-- Product 3 -->
+      <article class="reveal reveal-delay-2 product-card group relative shrink-0 w-[78vw] sm:w-[42vw] md:w-auto snap-start" data-name="Noir Dining Chair" data-price="₹12,900" data-category="Dining" data-image="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?q=80&w=900&auto=format&fit=crop">
+        <div class="relative overflow-hidden bg-surface-container aspect-[4/5] hover-zoom-container">
+          <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?q=80&w=900&auto=format&fit=crop" alt="Noir Dining Chair, an upholstered dining chair in dark tone with slender wooden legs." class="w-full h-full object-cover hover-zoom-img" loading="lazy"/>
+          <button class="wishlist-btn absolute top-4 right-4 w-9 h-9 rounded-full bg-ivory/90 flex items-center justify-center hover:bg-ivory transition-colors" aria-label="Add Noir Dining Chair to wishlist" aria-pressed="false">
+            <span class="material-symbols-outlined text-graphite-slate text-lg" aria-hidden="true">favorite_border</span>
+          </button>
+          <button class="quick-view-btn absolute left-0 right-0 bottom-0 translate-y-full group-hover:translate-y-0 transition-transform duration-400 bg-deep-graphite/90 text-ivory font-label-sm text-label-sm uppercase tracking-widest py-3 text-center">Quick View</button>
+        </div>
+        <div class="mt-5">
+          <h3 class="font-headline-md text-body-lg text-graphite-slate mb-1">Noir Dining Chair</h3>
+          <p class="font-label-sm text-xs text-outline uppercase tracking-wider mb-2">Dining</p>
+          <p class="font-body-md text-body-md text-graphite-slate">₹12,900</p>
+        </div>
+      </article>
+
+      <!-- Product 4 -->
+      <article class="reveal reveal-delay-3 product-card group relative shrink-0 w-[78vw] sm:w-[42vw] md:w-auto snap-start" data-name="Siena Sideboard" data-price="₹32,900" data-category="Living Room" data-image="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?q=80&w=900&auto=format&fit=crop">
+        <div class="relative overflow-hidden bg-surface-container aspect-[4/5] hover-zoom-container">
+          <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?q=80&w=900&auto=format&fit=crop" alt="Siena Sideboard, a walnut storage sideboard with brass detailing." class="w-full h-full object-cover hover-zoom-img" loading="lazy"/>
+          <button class="wishlist-btn absolute top-4 right-4 w-9 h-9 rounded-full bg-ivory/90 flex items-center justify-center hover:bg-ivory transition-colors" aria-label="Add Siena Sideboard to wishlist" aria-pressed="false">
+            <span class="material-symbols-outlined text-graphite-slate text-lg" aria-hidden="true">favorite_border</span>
+          </button>
+          <button class="quick-view-btn absolute left-0 right-0 bottom-0 translate-y-full group-hover:translate-y-0 transition-transform duration-400 bg-deep-graphite/90 text-ivory font-label-sm text-label-sm uppercase tracking-widest py-3 text-center">Quick View</button>
+        </div>
+        <div class="mt-5">
+          <h3 class="font-headline-md text-body-lg text-graphite-slate mb-1">Siena Sideboard</h3>
+          <p class="font-label-sm text-xs text-outline uppercase tracking-wider mb-2">Living Room</p>
+          <p class="font-body-md text-body-md text-graphite-slate">₹32,900</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 06 / 07 — ROOM OF THE WEEK + HOME APPLIANCES ============================================================ -->
+<section class="grid grid-cols-1 md:grid-cols-2">
+  <!-- Room of the Week -->
+  <div class="reveal relative min-h-[560px] group overflow-hidden">
+    <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=1400&auto=format&fit=crop" alt="The Modern Living Room — a graphite-toned lounge with a plush sectional sofa, warm textiles and layered lighting." class="w-full h-full absolute inset-0 object-cover hover-zoom-img" loading="lazy"/>
+    <div class="absolute inset-0 bg-gradient-to-t from-deep-graphite/90 via-deep-graphite/20 to-deep-graphite/10"></div>
+
+    <!-- hotspots -->
+    <button class="hotspot-dot absolute top-[42%] left-[38%] w-3.5 h-3.5 rounded-full bg-ivory hidden md:block" aria-label="View sofa details"></button>
+    <button class="hotspot-dot absolute top-[58%] left-[58%] w-3.5 h-3.5 rounded-full bg-ivory hidden md:block" aria-label="View coffee table details"></button>
+
+    <div class="relative z-10 h-full flex flex-col justify-end p-8 md:p-14 text-ivory">
+      <p class="font-label-sm text-label-sm text-warm-walnut-light uppercase tracking-[0.2em] mb-4">Room of the Week</p>
+      <h3 class="font-headline-md text-headline-lg-mobile md:text-headline-md mb-4 max-w-md">THE MODERN LIVING ROOM</h3>
+      <p class="font-body-md text-body-md text-ivory/85 max-w-sm mb-8">Warm textures, clean lines and timeless pieces come together.</p>
+      <a href="#" class="inline-flex items-center gap-2 font-label-sm text-label-sm uppercase tracking-wider text-ivory border-b border-ivory/60 pb-1 w-fit hover:text-warm-walnut hover:border-warm-walnut transition-colors">Shop the Room <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_forward</span></a>
+    </div>
+  </div>
+
+  <!-- Home Appliances -->
+  <div id="appliances" class="reveal relative min-h-[560px] bg-deep-graphite overflow-hidden">
+    <img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?q=80&w=1400&auto=format&fit=crop" alt="A sophisticated modern kitchen with integrated appliances and warm architectural lighting." class="absolute inset-0 w-full h-full object-cover opacity-40" loading="lazy"/>
+    <div class="absolute inset-0 bg-gradient-to-t from-deep-graphite via-deep-graphite/70 to-deep-graphite/30"></div>
+
+    <div class="relative z-10 h-full flex flex-col justify-between p-8 md:p-14 text-ivory">
+      <div>
+        <p class="font-label-sm text-label-sm text-warm-walnut-light uppercase tracking-[0.2em] mb-4">Beyond Furniture</p>
+        <h3 class="font-headline-md text-headline-lg-mobile md:text-headline-md mb-4 max-w-sm">HOME APPLIANCES FOR MODERN LIVING.</h3>
+      </div>
+
+      <div class="grid grid-cols-3 gap-3 md:gap-4 mb-8">
+        <div class="bg-ivory/95 text-deep-graphite p-3 md:p-4">
+          <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?q=80&w=400&auto=format&fit=crop" alt="Aero Refrigerator" class="w-full aspect-square object-cover mb-2" loading="lazy"/>
+          <p class="font-label-sm text-[10px] uppercase tracking-wider truncate">Aero Refrigerator</p>
+          <p class="font-body-md text-xs font-semibold">₹54,900</p>
+        </div>
+        <div class="bg-ivory/95 text-deep-graphite p-3 md:p-4">
+          <img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?q=80&w=400&auto=format&fit=crop" alt="Lana Washing Machine" class="w-full aspect-square object-cover mb-2" loading="lazy"/>
+          <p class="font-label-sm text-[10px] uppercase tracking-wider truncate">Lana Washing Machine</p>
+          <p class="font-body-md text-xs font-semibold">₹28,900</p>
+        </div>
+        <div class="bg-ivory/95 text-deep-graphite p-3 md:p-4">
+          <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?q=80&w=400&auto=format&fit=crop" alt="Heat Pro Microwave" class="w-full aspect-square object-cover mb-2" loading="lazy"/>
+          <p class="font-label-sm text-[10px] uppercase tracking-wider truncate">Heat Pro Microwave</p>
+          <p class="font-body-md text-xs font-semibold">₹12,900</p>
+        </div>
+      </div>
+
+      <a href="#" class="inline-flex items-center justify-center gap-2 px-8 py-4 bg-warm-walnut text-ivory font-label-sm text-label-sm uppercase tracking-wider hover:bg-warm-walnut-dim transition-colors duration-300 w-fit">Explore Appliances <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_forward</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 08 — COMPLETE YOUR HOME ============================================================ -->
+<section class="bg-surface-container-low py-section-gap">
+  <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+    <div class="reveal grid grid-cols-1 md:grid-cols-3 gap-1 md:gap-2">
+      <div class="bg-deep-graphite text-ivory p-10 md:p-12 flex flex-col justify-center min-h-[280px]">
+        <p class="font-label-sm text-label-sm text-warm-walnut-light uppercase tracking-[0.2em] mb-5">Living, Curated</p>
+        <h2 class="font-headline-md text-headline-lg-mobile md:text-headline-md mb-6">COMPLETE YOUR HOME</h2>
+        <p class="font-body-md text-body-md text-ivory/80 mb-8">Furniture and appliances designed to work beautifully together.</p>
+        <a href="#" class="inline-flex items-center gap-2 font-label-sm text-label-sm uppercase tracking-wider text-ivory border-b border-ivory/60 pb-1 w-fit hover:text-warm-walnut hover:border-warm-walnut transition-colors">Explore Collection <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_forward</span></a>
+      </div>
+      <div class="overflow-hidden hover-zoom-container min-h-[220px] md:min-h-0">
+        <img src="https://images.unsplash.com/photo-1567016432779-094069958ea5?q=80&w=900&auto=format&fit=crop" alt="A styled dining setting with a walnut table and upholstered chairs." class="w-full h-full object-cover hover-zoom-img" loading="lazy"/>
+      </div>
+      <div class="overflow-hidden hover-zoom-container min-h-[220px] md:min-h-0">
+        <img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?q=80&w=900&auto=format&fit=crop" alt="A minimalist home office desk with warm architectural lighting." class="w-full h-full object-cover hover-zoom-img" loading="lazy"/>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 09 — OUR PHILOSOPHY ============================================================ -->
+<section id="philosophy" class="bg-deep-graphite py-section-gap">
+  <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+    <div class="reveal grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-16 items-center">
+      <div class="md:col-span-5 order-2 md:order-1">
+        <p class="font-label-sm text-label-sm text-warm-walnut-light uppercase tracking-[0.2em] mb-5">Our Philosophy</p>
+        <h2 class="font-headline-md text-headline-lg-mobile md:text-headline-md text-ivory mb-10 max-w-sm">HOME SHOULD FEEL LIKE YOUR OWN.</h2>
+        <ul class="space-y-6 mb-10">
+          <li class="flex items-center gap-4 ghost-border-light pb-5 border-b">
+            <span class="material-symbols-outlined text-warm-walnut" aria-hidden="true">weekend</span>
+            <span class="font-label-sm text-label-sm uppercase tracking-wider text-ivory">Comfort</span>
+          </li>
+          <li class="flex items-center gap-4 ghost-border-light pb-5 border-b">
+            <span class="material-symbols-outlined text-warm-walnut" aria-hidden="true">workspace_premium</span>
+            <span class="font-label-sm text-label-sm uppercase tracking-wider text-ivory">Quality</span>
+          </li>
+          <li class="flex items-center gap-4 ghost-border-light pb-5 border-b">
+            <span class="material-symbols-outlined text-warm-walnut" aria-hidden="true">architecture</span>
+            <span class="font-label-sm text-label-sm uppercase tracking-wider text-ivory">Function</span>
+          </li>
+          <li class="flex items-center gap-4">
+            <span class="material-symbols-outlined text-warm-walnut" aria-hidden="true">diamond</span>
+            <span class="font-label-sm text-label-sm uppercase tracking-wider text-ivory">Value</span>
+          </li>
+        </ul>
+        <a href="#" class="inline-flex items-center gap-2 font-label-sm text-label-sm uppercase tracking-wider text-ivory border-b border-ivory/60 pb-1 hover:text-warm-walnut hover:border-warm-walnut transition-colors">Discover Our Story <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_forward</span></a>
+      </div>
+      <div class="md:col-span-7 order-1 md:order-2 overflow-hidden min-h-[340px] md:min-h-[560px] hover-zoom-container">
+        <img src="https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?q=80&w=1400&auto=format&fit=crop" alt="A calm, richly-textured bedroom interior with warm layered lighting." class="w-full h-full object-cover hover-zoom-img" loading="lazy"/>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 10 — CUSTOMER STORIES ============================================================ -->
+<section id="customer-stories" class="bg-ivory py-section-gap">
+  <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+    <div class="reveal flex items-end justify-between mb-14 gap-6 flex-wrap">
+      <div>
+        <p class="font-label-sm text-label-sm text-warm-walnut-dim uppercase tracking-[0.2em] mb-3">Customer Stories</p>
+        <h2 class="font-headline-md text-headline-lg-mobile md:text-headline-md text-graphite-slate uppercase tracking-widest">In Homezo Homes</h2>
+      </div>
+      <div class="flex items-center gap-4 font-label-sm text-label-sm text-outline">
+        <span>01 / 01</span>
+        <div class="flex gap-2">
+          <button class="w-8 h-8 flex items-center justify-center ghost-border opacity-40 cursor-not-allowed" aria-label="Previous story" disabled><span class="material-symbols-outlined text-base" aria-hidden="true">arrow_back</span></button>
+          <button class="w-8 h-8 flex items-center justify-center ghost-border opacity-40 cursor-not-allowed" aria-label="Next story" disabled><span class="material-symbols-outlined text-base" aria-hidden="true">arrow_forward</span></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-16 items-center ghost-border p-8 md:p-16 bg-surface-container-lowest">
+      <div class="md:col-span-4">
+        <div class="w-20 h-20 rounded-full bg-surface-container flex items-center justify-center mb-6">
+          <span class="material-symbols-outlined text-3xl text-outline" aria-hidden="true">format_quote</span>
+        </div>
+        <p class="font-label-sm text-label-sm text-warm-walnut-dim uppercase tracking-[0.2em]">Placeholder — real stories coming soon</p>
+      </div>
+      <div class="md:col-span-8">
+        <p class="font-headline-md text-headline-lg-mobile md:text-headline-md text-graphite-slate leading-snug mb-8">"This space is reserved for a real Homezo customer story — to be added as reviews come in."</p>
+        <p class="font-label-sm text-label-sm uppercase tracking-wider text-graphite-slate">Customer Name</p>
+        <p class="font-body-md text-sm text-on-surface-variant">Location</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 11 — HOMEZO AT HOME ============================================================ -->
+<section class="bg-surface-container-low py-section-gap">
+  <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+    <div class="reveal text-center mb-14">
+      <h2 class="font-headline-md text-headline-lg-mobile md:text-headline-md text-graphite-slate uppercase tracking-widest mb-3">Homezo At Home</h2>
+      <p class="font-label-sm text-label-sm text-warm-walnut-dim uppercase tracking-[0.2em]">@homezo</p>
+    </div>
+    <div class="reveal grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 [&>*:nth-child(1)]:row-span-2 [&>*:nth-child(6)]:row-span-2 md:auto-rows-[160px]">
+      <div class="overflow-hidden hover-zoom-container"><img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=700&auto=format&fit=crop" alt="Homezo styled living space" class="w-full h-full object-cover hover-zoom-img" loading="lazy"/></div>
+      <div class="overflow-hidden hover-zoom-container"><img src="https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?q=80&w=500&auto=format&fit=crop" alt="Homezo styled bedroom" class="w-full h-full object-cover hover-zoom-img" loading="lazy"/></div>
+      <div class="overflow-hidden hover-zoom-container"><img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?q=80&w=500&auto=format&fit=crop" alt="Homezo styled dining space" class="w-full h-full object-cover hover-zoom-img" loading="lazy"/></div>
+      <div class="overflow-hidden hover-zoom-container"><img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?q=80&w=500&auto=format&fit=crop" alt="Homezo styled home office" class="w-full h-full object-cover hover-zoom-img" loading="lazy"/></div>
+      <div class="overflow-hidden hover-zoom-container"><img src="https://images.unsplash.com/photo-1567016432779-094069958ea5?q=80&w=500&auto=format&fit=crop" alt="Homezo styled furniture detail" class="w-full h-full object-cover hover-zoom-img" loading="lazy"/></div>
+      <div class="overflow-hidden hover-zoom-container"><img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?q=80&w=700&auto=format&fit=crop" alt="Homezo craftsmanship detail" class="w-full h-full object-cover hover-zoom-img" loading="lazy"/></div>
+      <div class="overflow-hidden hover-zoom-container hidden md:block"><img src="https://images.unsplash.com/photo-1550254478-ead40cc54513?q=80&w=500&auto=format&fit=crop" alt="Homezo styled armchair" class="w-full h-full object-cover hover-zoom-img" loading="lazy"/></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 12 — SHOWROOM ============================================================ -->
+<section id="showroom" class="bg-ivory py-section-gap">
+  <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+    <div class="reveal grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-16 items-center">
+      <div class="md:col-span-6 overflow-hidden min-h-[320px] md:min-h-[480px] hover-zoom-container order-2 md:order-1">
+        <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=1400&auto=format&fit=crop" alt="A calm, richly furnished interior representative of the Homezo showroom experience." class="w-full h-full object-cover hover-zoom-img" loading="lazy"/>
+      </div>
+      <div class="md:col-span-6 order-1 md:order-2">
+        <p class="font-label-sm text-label-sm text-warm-walnut-dim uppercase tracking-[0.2em] mb-5">Visit Us</p>
+        <h2 class="font-headline-md text-headline-lg-mobile md:text-headline-md text-graphite-slate mb-8 max-w-md">SEE HOMEZO IN PERSON.</h2>
+        <div class="space-y-5 mb-8">
+          <div class="flex items-start gap-4">
+            <span class="material-symbols-outlined text-warm-walnut" aria-hidden="true">place</span>
+            <div>
+              <p class="font-body-md text-body-md text-graphite-slate">Malappuram, Kerala, India</p>
+              <p class="font-body-md text-sm text-on-surface-variant">Full showroom address, hours &amp; contact details coming soon.</p>
+            </div>
+          </div>
+        </div>
+        <a href="#" class="inline-flex items-center justify-center px-8 py-4 border border-graphite-slate text-graphite-slate font-label-sm text-label-sm uppercase tracking-wider hover:bg-graphite-slate hover:text-ivory transition-colors duration-300 w-fit">Visit Showroom</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 13 — FINAL CTA ============================================================ -->
+<section class="bg-deep-graphite py-section-gap">
+  <div class="reveal max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop text-center">
+    <h2 class="font-headline-md text-headline-lg-mobile md:text-display-lg text-ivory mb-8 max-w-3xl mx-auto">LET'S MAKE YOUR HOME FEEL RIGHT.</h2>
+    <p class="font-body-lg text-body-lg text-ivory/75 max-w-xl mx-auto mb-12">Explore furniture and home appliances designed for modern everyday living.</p>
+    <div class="flex flex-col sm:flex-row gap-5 sm:gap-6 items-center justify-center">
+      <a href="#shop-by-space" class="inline-flex items-center justify-center px-9 py-4 bg-warm-walnut text-ivory font-label-sm text-label-sm uppercase tracking-wider hover:bg-warm-walnut-dim transition-colors duration-300 w-full sm:w-auto">Shop Furniture</a>
+      <a href="#appliances" class="inline-flex items-center justify-center px-9 py-4 border border-ivory/40 text-ivory font-label-sm text-label-sm uppercase tracking-wider hover:border-warm-walnut hover:text-warm-walnut transition-colors duration-300 w-full sm:w-auto">Explore Appliances</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============================================================ 14 — FOOTER ============================================================ -->
+<footer class="bg-deep-graphite w-full pt-section-gap-sm pb-10 border-t border-ivory/10">
+  <div class="grid grid-cols-1 md:grid-cols-5 gap-10 md:gap-gutter px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto pb-16">
+    <div class="col-span-1 md:col-span-2 flex flex-col gap-6">
+      <img src="assets/homezo-logo.png" alt="HOMEZO — Furniture &amp; Home Appliances" class="h-10 w-auto rounded-sm"/>
+      <p class="font-body-md text-sm text-ivory/60 max-w-xs">Thoughtfully selected furniture and home appliances for the way you live, every day.</p>
+      <div class="flex gap-4 mt-1">
+        <a href="#" aria-label="HOMEZO on Instagram" class="w-10 h-10 flex items-center justify-center ghost-border-light hover:border-warm-walnut hover:text-warm-walnut text-ivory/80 transition-colors">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1"/></svg>
+        </a>
+        <a href="#" aria-label="HOMEZO on Facebook" class="w-10 h-10 flex items-center justify-center ghost-border-light hover:border-warm-walnut hover:text-warm-walnut text-ivory/80 transition-colors">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 3h-2a4 4 0 0 0-4 4v3H6v4h3v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="col-span-1 flex flex-col gap-4">
+      <h4 class="font-label-sm text-label-sm uppercase tracking-widest text-ivory/40 mb-2">Shop</h4>
+      <a class="font-body-md text-body-md text-ivory/80 hover:text-warm-walnut transition-colors w-fit" href="#shop-by-space">Living Room</a>
+      <a class="font-body-md text-body-md text-ivory/80 hover:text-warm-walnut transition-colors w-fit" href="#shop-by-space">Bedroom</a>
+      <a class="font-body-md text-body-md text-ivory/80 hover:text-warm-walnut transition-colors w-fit" href="#shop-by-space">Dining</a>
+      <a class="font-body-md text-body-md text-ivory/80 hover:text-warm-walnut transition-colors w-fit" href="#shop-by-space">Home Office</a>
+      <a class="font-body-md text-body-md text-ivory/80 hover:text-warm-walnut transition-colors w-fit" href="#appliances">Appliances</a>
+    </div>
+    <div class="col-span-1 flex flex-col gap-4">
+      <h4 class="font-label-sm text-label-sm uppercase tracking-widest text-ivory/40 mb-2">Explore</h4>
+      <a class="font-body-md text-body-md text-ivory/80 hover:text-warm-walnut transition-colors w-fit" href="#homezo-edit">Collections</a>
+      <a class="font-body-md text-body-md text-ivory/80 hover:text-warm-walnut transition-colors w-fit" href="#philosophy">Our Story</a>
+      <a class="font-body-md text-body-md text-ivory/80 hover:text-warm-walnut transition-colors w-fit" href="#showroom">Showroom</a>
+    </div>
+    <div class="col-span-1 flex flex-col gap-4">
+      <h4 class="font-label-sm text-label-sm uppercase tracking-widest text-ivory/40 mb-2">Support</h4>
+      <a class="font-body-md text-body-md text-ivory/80 hover:text-warm-walnut transition-colors w-fit" href="#">Contact</a>
+      <a class="font-body-md text-body-md text-ivory/80 hover:text-warm-walnut transition-colors w-fit" href="#">Delivery</a>
+      <a class="font-body-md text-body-md text-ivory/80 hover:text-warm-walnut transition-colors w-fit" href="#">Returns</a>
+      <a class="font-body-md text-body-md text-ivory/80 hover:text-warm-walnut transition-colors w-fit" href="#">Warranty</a>
+    </div>
+  </div>
+  <div class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto pt-8 border-t border-ivory/10 flex flex-col md:flex-row justify-between items-center gap-4">
+    <p class="font-body-md text-xs text-ivory/40 uppercase tracking-wider">© Homezo 2026. All rights reserved.</p>
+    <div class="flex gap-6">
+      <a class="font-body-md text-xs text-ivory/40 hover:text-warm-walnut transition-colors" href="#">Privacy Policy</a>
+      <a class="font-body-md text-xs text-ivory/40 hover:text-warm-walnut transition-colors" href="#">Terms &amp; Conditions</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================================================ QUICK VIEW MODAL ============================================================ -->
+<div id="quick-view-modal" class="hidden fixed inset-0 z-[70] items-center justify-center p-4">
+  <div id="quick-view-backdrop" class="absolute inset-0 bg-deep-graphite/70 backdrop-blur-sm"></div>
+  <div class="relative bg-ivory max-w-lg w-full grid grid-cols-1 sm:grid-cols-2 overflow-hidden">
+    <div class="aspect-square sm:aspect-auto overflow-hidden bg-surface-container">
+      <img id="qv-image" src="" alt="" class="w-full h-full object-cover"/>
+    </div>
+    <div class="p-8 relative flex flex-col">
+      <button id="quick-view-close" class="absolute top-4 right-4 text-graphite-slate hover:text-warm-walnut" aria-label="Close quick view"><span class="material-symbols-outlined" aria-hidden="true">close</span></button>
+      <p id="qv-category" class="font-label-sm text-label-sm text-warm-walnut-dim uppercase tracking-wider mb-3"></p>
+      <h3 id="qv-name" class="font-headline-md text-headline-md text-graphite-slate mb-4"></h3>
+      <p id="qv-price" class="font-body-md text-body-lg text-graphite-slate mb-8"></p>
+      <button id="qv-add" class="mt-auto inline-flex items-center justify-center px-6 py-3 bg-warm-walnut text-ivory font-label-sm text-label-sm uppercase tracking-wider hover:bg-warm-walnut-dim transition-colors duration-300">Add to Cart</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- Header scroll state ---------- */
+  var header = document.getElementById('site-header');
+  function onScroll(){
+    if(window.scrollY > 40){ header.classList.add('scrolled'); }
+    else{ header.classList.remove('scrolled'); }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* ---------- Mobile menu ---------- */
+  var menuToggle = document.getElementById('mobile-menu-toggle');
+  var menu = document.getElementById('mobile-menu');
+  var menuClose = document.getElementById('mobile-menu-close');
+  function openMenu(){ menu.classList.remove('hidden'); menuToggle.setAttribute('aria-expanded','true'); document.body.style.overflow='hidden'; }
+  function closeMenu(){ menu.classList.add('hidden'); menuToggle.setAttribute('aria-expanded','false'); document.body.style.overflow=''; }
+  menuToggle.addEventListener('click', openMenu);
+  menuClose.addEventListener('click', closeMenu);
+  document.querySelectorAll('.mobile-nav-link').forEach(function(a){ a.addEventListener('click', closeMenu); });
+
+  /* ---------- Search panel ---------- */
+  var searchToggle = document.getElementById('search-toggle');
+  var searchPanel = document.getElementById('search-panel');
+  var searchClose = document.getElementById('search-close');
+  searchToggle.addEventListener('click', function(){
+    var isHidden = searchPanel.classList.contains('hidden');
+    searchPanel.classList.toggle('hidden');
+    searchToggle.setAttribute('aria-expanded', String(isHidden));
+    if(isHidden){ searchPanel.querySelector('input').focus(); }
+  });
+  searchClose.addEventListener('click', function(){
+    searchPanel.classList.add('hidden');
+    searchToggle.setAttribute('aria-expanded','false');
+  });
+
+  /* ---------- Wishlist ---------- */
+  var wishlistCount = 0;
+  var wishlistBadge = document.getElementById('wishlist-count');
+  function updateWishlistBadge(){
+    wishlistBadge.textContent = String(wishlistCount);
+    wishlistBadge.classList.toggle('hidden', wishlistCount === 0);
+    wishlistBadge.classList.toggle('flex', wishlistCount > 0);
+  }
+  document.querySelectorAll('.wishlist-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var pressed = btn.getAttribute('aria-pressed') === 'true';
+      var icon = btn.querySelector('.material-symbols-outlined');
+      btn.setAttribute('aria-pressed', String(!pressed));
+      if(!pressed){
+        icon.textContent = 'favorite';
+        icon.classList.add('fill');
+        icon.classList.add('text-warm-walnut');
+        wishlistCount++;
+      } else {
+        icon.textContent = 'favorite_border';
+        icon.classList.remove('fill');
+        icon.classList.remove('text-warm-walnut');
+        wishlistCount--;
+      }
+      updateWishlistBadge();
+    });
+  });
+
+  /* ---------- Cart ---------- */
+  var cartCount = 0;
+  var cartBadge = document.getElementById('cart-count');
+  function updateCartBadge(){
+    cartBadge.textContent = String(cartCount);
+    cartBadge.classList.toggle('hidden', cartCount === 0);
+    cartBadge.classList.toggle('flex', cartCount > 0);
+  }
+  function addToCart(){ cartCount++; updateCartBadge(); }
+
+  /* ---------- Quick View ---------- */
+  var qvModal = document.getElementById('quick-view-modal');
+  var qvBackdrop = document.getElementById('quick-view-backdrop');
+  var qvClose = document.getElementById('quick-view-close');
+  var qvImage = document.getElementById('qv-image');
+  var qvName = document.getElementById('qv-name');
+  var qvCategory = document.getElementById('qv-category');
+  var qvPrice = document.getElementById('qv-price');
+  var qvAdd = document.getElementById('qv-add');
+  var lastFocused = null;
+
+  function openQuickView(data){
+    qvImage.src = data.image; qvImage.alt = data.name;
+    qvName.textContent = data.name;
+    qvCategory.textContent = data.category;
+    qvPrice.textContent = data.price;
+    lastFocused = document.activeElement;
+    qvModal.classList.remove('hidden');
+    qvModal.classList.add('flex');
+    document.body.style.overflow = 'hidden';
+    qvClose.focus();
+  }
+  function closeQuickView(){
+    qvModal.classList.add('hidden');
+    qvModal.classList.remove('flex');
+    document.body.style.overflow = '';
+    if(lastFocused){ lastFocused.focus(); }
+  }
+  document.querySelectorAll('.quick-view-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var card = btn.closest('.product-card');
+      openQuickView({
+        name: card.getAttribute('data-name'),
+        price: card.getAttribute('data-price'),
+        category: card.getAttribute('data-category'),
+        image: card.getAttribute('data-image')
+      });
+    });
+  });
+  qvClose.addEventListener('click', closeQuickView);
+  qvBackdrop.addEventListener('click', closeQuickView);
+  qvAdd.addEventListener('click', function(){ addToCart(); closeQuickView(); });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape'){
+      if(!qvModal.classList.contains('hidden')){ closeQuickView(); }
+      if(!menu.classList.contains('hidden')){ closeMenu(); }
+    }
+  });
+
+  /* ---------- Homezo Edit carousel ---------- */
+  var editItems = [
+    { name:'Luna Sofa', category:'3 Seater · Living Room', desc:'A perfect balance of comfort and contemporary design, upholstered in a durable performance weave.', price:'₹68,900', image:'https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?q=80&w=1400&auto=format&fit=crop' },
+    { name:'Vera Armchair', category:'Lounge Chair · Living Room', desc:'A curved silhouette with slim solid-wood legs, built for everyday comfort.', price:'₹24,900', image:'https://images.unsplash.com/photo-1550254478-ead40cc54513?q=80&w=1400&auto=format&fit=crop' },
+    { name:'Aura Coffee Table', category:'Coffee Table · Living Room', desc:'A round walnut coffee table with tapered legs and a hand-finished surface.', price:'₹18,900', image:'https://images.unsplash.com/photo-1519710164239-da123dc03ef4?q=80&w=1400&auto=format&fit=crop' },
+    { name:'Siena Sideboard', category:'Storage · Living Room', desc:'Generous walnut storage with soft-close hardware and brass detailing.', price:'₹32,900', image:'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?q=80&w=1400&auto=format&fit=crop' }
+  ];
+  var editIndex = 0;
+  var editImage = document.getElementById('edit-image');
+  var editName = document.getElementById('edit-name');
+  var editCategory = document.getElementById('edit-category');
+  var editDesc = document.getElementById('edit-desc');
+  var editPrice = document.getElementById('edit-price');
+  var editCounter = document.getElementById('edit-counter');
+
+  function renderEdit(){
+    var item = editItems[editIndex];
+    editImage.style.opacity = 0;
+    setTimeout(function(){
+      editImage.src = item.image;
+      editImage.alt = item.name;
+      editImage.style.opacity = 1;
+    }, 180);
+    editName.textContent = item.name;
+    editCategory.textContent = item.category;
+    editDesc.textContent = item.desc;
+    editPrice.textContent = item.price;
+    editCounter.textContent = String(editIndex + 1).padStart(2,'0') + ' / ' + String(editItems.length).padStart(2,'0');
+  }
+  document.getElementById('edit-prev').addEventListener('click', function(){
+    editIndex = (editIndex - 1 + editItems.length) % editItems.length;
+    renderEdit();
+  });
+  document.getElementById('edit-next').addEventListener('click', function(){
+    editIndex = (editIndex + 1) % editItems.length;
+    renderEdit();
+  });
+
+  /* ---------- Scroll reveal ---------- */
+  var revealEls = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  /* ---------- Newsletter (footer) removed intentionally: no backend available ---------- */
+
+})();
+</script>
+</body>
+</html>
