@@ -401,7 +401,9 @@
         .to('.pl-win', { scale: 1, duration: 0.6, ease: 'back.out(2.4)', stagger: 0.07 }, 1.15)
         .to('.pl-word span', { yPercent: 0, duration: 0.9, ease: 'expo.out', stagger: 0.05 }, 0.75)
         .to(counter, { v: 100, duration: 1.75, ease: 'power2.inOut', onUpdate: () => { count.textContent = Math.round(counter.v); } }, 0);
-      pl.timeScale(seen ? 2.4 : 1);
+      // a touch quicker on phones; much quicker on a repeat visit in the same session
+      const small = window.matchMedia('(max-width: 900px)').matches;
+      pl.timeScale(seen ? 2.4 : small ? 1.2 : 1);
 
       const plDone = new Promise((r) => pl.eventCallback('onComplete', r));
       pl.play();

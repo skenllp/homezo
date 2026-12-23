@@ -62,8 +62,6 @@
       var d = document.documentElement;
       if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('motion');
       if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) d.classList.add('fine');
-      // Phones skip the intro screen so content shows immediately (the hero still animates in).
-      if (window.matchMedia('(max-width: 900px)').matches) d.classList.add('no-pre');
       try { if (sessionStorage.getItem('hz-seen')) d.classList.add('seen'); } catch (e) {}
     })();
   </script>
