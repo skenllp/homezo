@@ -35,10 +35,20 @@
   let lastY = window.scrollY;
   let ticking = false;
   let inputFocused = false;
+  // Page height is measured on resize only, never inside the scroll handler (that forces layout every frame)
+  let maxScroll = 1;
+  const measure = () => { maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight); };
+  measure();
+  window.addEventListener('resize', measure, { passive: true });
+  window.addEventListener('load', measure);
+  if ('ResizeObserver' in window) new ResizeObserver(measure).observe(document.body);
+
+  let lastScrolled = null, lastPast = null;
   const onScroll = () => {
     const y = window.scrollY;
-    const max = document.documentElement.scrollHeight - window.innerHeight;
-    header.classList.toggle('scrolled', y > 40);
+    const max = maxScroll;
+    const scrolled = y > 40;
+    if (scrolled !== lastScrolled) { header.classList.toggle('scrolled', scrolled); lastScrolled = scrolled; }
     if (!body.classList.contains('menu-open')) {
       const goingDown = y > lastY + 4;
       const goingUp = y < lastY - 4;
@@ -46,7 +56,7 @@
       else if (goingUp || y < 420) header.classList.remove('is-hidden');
     }
     const past = y > window.innerHeight * 0.6;
-    fab.classList.toggle('show', past);
+    if (past !== lastPast) { fab.classList.toggle('show', past); lastPast = past; }
     actionBar.classList.toggle('show', past && !inputFocused);
     if (progressBar) progressBar.style.transform = `scaleX(${max > 0 ? Math.min(y / max, 1) : 0})`;
     lastY = y;
@@ -151,7 +161,7 @@
     });
   });
 
-  // Map: loads by itself on desktop; on phones it waits for a tap (saves data)
+  // Map: Google Maps only loads when asked for. Loading it mid-scroll caused the biggest stalls.
   const map = $('#map');
   if (map) {
     const frame = $('iframe', map);
@@ -161,7 +171,6 @@
     };
     map.classList.add('js-map');
     $('#mapLoad').addEventListener('click', loadMap);
-    if (window.matchMedia('(min-width: 901px)').matches) loadMap();
   }
 
   /* ---------------------------------------------------------
@@ -179,17 +188,10 @@
      3. Motion
      --------------------------------------------------------- */
   gsap.registerPlugin(ScrollTrigger, SplitText);
-  ScrollTrigger.config({ ignoreMobileResize: true });
   const isMobile = () => window.matchMedia('(max-width: 900px)').matches;
 
-  // Smooth scroll on mouse/trackpad devices only. Touch keeps native momentum.
-  if (fine && window.Lenis) {
-    lenis = new Lenis({ lerp: 0.085, wheelMultiplier: 1, smoothWheel: true });
-    lenis.on('scroll', ScrollTrigger.update);
-    gsap.ticker.add((t) => lenis.raf(t * 1000));
-    gsap.ticker.lagSmoothing(0);
-    lenis.stop();
-  }
+  // Native scrolling everywhere (a smooth-scroll library doubled the per-frame work and made scrolling feel heavy).
+  ScrollTrigger.config({ ignoreMobileResize: true, limitCallbacks: true });
 
   const fontsReady = (ms) => Promise.race([
     document.fonts ? document.fonts.ready : Promise.resolve(),
@@ -284,11 +286,21 @@
         killPreloader();
         gsap.set(headerItems, { clearProps: 'transform,opacity,visibility' });
         heroSplit.revert(); // restore natural line-wrapping for resizes
-        gsap.to('.hero-visual .window-motif', { y: -12, duration: 3, ease: 'sine.inOut', yoyo: true, repeat: -1 });
-        gsap.to('.hero-tag', { y: -8, duration: 3.6, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: 0.5 });
+        const floats = [
+          gsap.to('.hero-visual .window-motif', { y: -12, duration: 3, ease: 'sine.inOut', yoyo: true, repeat: -1 }),
+          gsap.to('.hero-tag', { y: -8, duration: 3.6, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: 0.5 }),
+        ];
+        ScrollTrigger.create({
+          trigger: '#hero', start: 'top bottom', end: 'bottom top',
+          onToggle: (self) => floats.forEach((t) => (self.isActive ? t.resume() : t.pause())),
+        });
       });
 
     /* ---------- Hero scroll-out ---------- */
+    ScrollTrigger.create({
+      trigger: '#hero', start: 'top bottom', end: 'bottom top',
+      onToggle: (self) => $('#hero').classList.toggle('is-off', !self.isActive),
+    });
     gsap.to('#heroImg', {
       yPercent: 9, ease: 'none',
       scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true },
@@ -308,17 +320,24 @@
     /* ---------- Marquee: endless loop that reacts to scroll speed & direction ---------- */
     const loop = gsap.to('#marqueeTrack', { xPercent: -50, duration: isMobile() ? 26 : 34, ease: 'none', repeat: -1 });
     loop.totalTime(loop.duration() * 400); // headroom so it can run backwards
-    let dir = 1;
+    let dir = 1, target = 1, speed = 1;
     ScrollTrigger.create({
       start: 0, end: 'max',
       onUpdate: (self) => {
         dir = self.direction;
-        const boost = Math.min(Math.abs(self.getVelocity()) / 350, 6);
-        gsap.to(loop, {
-          timeScale: dir * (1 + boost), duration: 0.25, overwrite: true,
-          onComplete: () => gsap.to(loop, { timeScale: dir, duration: 1.4, ease: 'power2.out' }),
-        });
+        target = dir * (1 + Math.min(Math.abs(self.getVelocity()) / 350, 6));
       },
+    });
+    let marqueeOn = true;
+    ScrollTrigger.create({
+      trigger: '.marquee', start: 'top bottom', end: 'bottom top',
+      onToggle: (self) => { marqueeOn = self.isActive; marqueeOn ? loop.resume() : loop.pause(); },
+    });
+    gsap.ticker.add(() => {
+      if (!marqueeOn) return;
+      speed += (target - speed) * 0.12;
+      target += (dir - target) * 0.04; // ease back to cruising speed
+      loop.timeScale(speed);
     });
 
     /* ---------- Section headings: masked line reveals ---------- */

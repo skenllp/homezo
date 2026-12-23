@@ -50,7 +50,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://images.unsplash.com">
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..500;1,9..144,300..500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="preload" as="image"
         href="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1000&q=75&auto=format&fit=crop"
         imagesrcset="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=640&q=75&auto=format&fit=crop 640w, https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1000&q=75&auto=format&fit=crop 1000w, https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1500&q=75&auto=format&fit=crop 1500w"
@@ -451,7 +451,7 @@
       </dl>
 
       <div class="map" id="map" data-reveal>
-        <!-- The map loads on its own on desktop; on phones it waits for a tap to save data. -->
+        <!-- Google Maps loads only when someone taps "Show map here" (it is heavy and made scrolling stutter). -->
         <iframe title="Map showing Kunnumpuram, Malappuram" data-src="https://maps.google.com/maps?q=Kunnumpuram%2C%20Malappuram%2C%20Kerala&z=14&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
         <div class="map-card">
           <span class="map-pin" aria-hidden="true">
@@ -558,7 +558,6 @@
 <script src="vendor/gsap.min.js" defer></script>
 <script src="vendor/ScrollTrigger.min.js" defer></script>
 <script src="vendor/SplitText.min.js" defer></script>
-<script src="vendor/lenis.min.js" defer></script>
 <script src="script.js" defer></script>
 </body>
 </html>
