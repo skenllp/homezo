@@ -182,7 +182,7 @@ em { font-style: italic; color: var(--copper); font-family: var(--serif); font-w
   background: var(--navy);
   color: var(--paper);
   display: flex; align-items: center;
-  padding: calc(var(--header-h) + 40px) 0 90px;
+  padding: calc(var(--header-h) + clamp(16px, 3vh, 40px)) 0 clamp(48px, 7vh, 90px);
   overflow: hidden;
 }
 .hero-glow {
@@ -205,25 +205,26 @@ em { font-style: italic; color: var(--copper); font-family: var(--serif); font-w
 .eyebrow {
   display: inline-flex; align-items: center; gap: 10px;
   font-size: .78rem; letter-spacing: .24em; text-transform: uppercase; color: var(--copper-soft);
-  margin: 0 0 28px;
+  margin: 0 0 clamp(16px, 3vh, 28px);
 }
 .eyebrow .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--copper); box-shadow: 0 0 0 0 rgba(197, 145, 100, .5); }
 .motion .eyebrow .dot { animation: ping 2.4s var(--ease) infinite; }
 @keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(197, 145, 100, .55); } 80%, 100% { box-shadow: 0 0 0 10px rgba(197, 145, 100, 0); } }
 .hero-title {
   font-family: var(--serif); font-weight: 500;
-  font-size: clamp(3.5rem, 6.6vw, 6.5rem);
+  font-size: clamp(3.5rem, min(6.6vw, 11.5vh), 6.5rem);
   line-height: .94; letter-spacing: -.016em;
-  margin: 0 0 30px;
+  margin: 0 0 clamp(18px, 3.2vh, 30px);
 }
-.hero-lede { font-size: clamp(1.02rem, 1.3vw, 1.18rem); color: rgba(253, 254, 251, .72); max-width: 31em; margin: 0 0 40px; font-weight: 400; }
-.hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 56px; }
-.hero-points { list-style: none; margin: 0; padding: 28px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; border-top: 1px solid var(--line-light); }
+.hero-lede { font-size: clamp(1.02rem, 1.3vw, 1.18rem); color: rgba(253, 254, 251, .72); max-width: 31em; margin: 0 0 clamp(24px, 4.2vh, 40px); font-weight: 400; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: clamp(28px, 5.6vh, 56px); }
+.hero-points { list-style: none; margin: 0; padding: clamp(18px, 3vh, 28px) 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; border-top: 1px solid var(--line-light); }
 .hero-points li { display: flex; flex-direction: column; gap: 4px; }
 .hero-points strong { font-weight: 500; font-size: 1rem; }
 .hero-points span { font-size: .85rem; color: rgba(253, 254, 251, .55); line-height: 1.4; }
 
-.hero-visual { position: relative; aspect-ratio: 4 / 5; width: 100%; max-width: 560px; justify-self: end; }
+/* Width also follows screen height, so the whole hero fits on the first screen of a laptop */
+.hero-visual { position: relative; aspect-ratio: 4 / 5; width: 100%; max-width: min(560px, calc((100vh - var(--header-h) - 150px) * .8)); justify-self: end; }
 .house-outline { position: absolute; inset: 0; width: 100%; height: 100%; transform: translate(22px, -22px); overflow: visible; pointer-events: none; }
 .house-outline polygon { fill: none; stroke: var(--copper); stroke-width: 1.2; stroke-dasharray: 1; stroke-dashoffset: 0; }
 .house-frame {
@@ -273,7 +274,9 @@ em { font-style: italic; color: var(--copper); font-family: var(--serif); font-w
 .section-title.light { color: var(--paper); }
 .section-intro { max-width: 26em; color: var(--muted); margin: 0; font-weight: 400; font-size: 1.05rem; }
 /* SplitText line masks need a little room for descenders */
-.split-line-mask { padding-bottom: .08em; margin-bottom: -.08em; }
+/* Cormorant's tails (g, y, p) and italic swashes reach well past the line box, so the mask gets
+   extra room above and below; the negative margins keep the layout unchanged. */
+.split-line-mask { padding: .06em .04em .24em; margin: -.06em -.04em -.24em; }
 
 /* ---------- Media w/ parallax ---------- */
 .media { position: absolute; inset: -9% 0; overflow: hidden; will-change: transform; }
@@ -371,14 +374,114 @@ em { font-style: italic; color: var(--copper); font-family: var(--serif); font-w
 
 /* Desktop pinned horizontal mode (class added by JS) */
 .pieces.is-pinned { padding: 0; }
-.pieces.is-pinned .pieces-pin { height: 100vh; display: flex; flex-direction: column; justify-content: center; padding-top: 40px; }
-.pieces.is-pinned .section-head { margin-bottom: clamp(28px, 4vh, 52px); }
+/* Pinned row is sized by screen height too, so heading + cards + bar always fit in one screen
+   (on laptops it was taller than the window and the heading got clipped at the top). */
+.pieces.is-pinned .pieces-pin { height: 100vh; display: flex; flex-direction: column; justify-content: center; justify-content: safe center; padding: clamp(16px, 4vh, 40px) 0 clamp(12px, 2.5vh, 28px); box-sizing: border-box; }
+.pieces.is-pinned .section-head { margin-bottom: clamp(18px, 3.4vh, 48px); }
+.pieces.is-pinned .section-title { font-size: clamp(2.4rem, min(5.8vw, 8.6vh), 5rem); }
 .pieces.is-pinned .carousel { overflow: visible; scroll-snap-type: none; }
 .pieces.is-pinned .carousel-ctrl .round-btn { display: none; }
-.pieces.is-pinned .card { width: clamp(260px, 22vw, 330px); }
-.pieces.is-pinned .card-img { aspect-ratio: 4 / 4.6; }
+.pieces.is-pinned .card { width: clamp(210px, min(22vw, 32vh), 330px); }
+.pieces.is-pinned .card-img { aspect-ratio: 4 / 4.6; margin-bottom: clamp(12px, 2.2vh, 22px); }
+.pieces.is-pinned .card h3 { font-size: clamp(1.4rem, 3.4vh, 1.8rem); margin: 4px 0 6px; }
+.pieces.is-pinned .card p { margin-bottom: clamp(8px, 1.8vh, 18px); }
 .pieces.is-pinned .card-img img { transition: none; will-change: transform; }
-.pieces.is-pinned .carousel-progress { margin-top: clamp(24px, 4vh, 44px); }
+.pieces.is-pinned .carousel-progress { margin-top: clamp(14px, 3vh, 40px); }
+@media (max-height: 760px) { .pieces.is-pinned .card p { display: none; } }
+
+/* ---------- See it in your room (3D / AR) ---------- */
+.btn-outline { border-color: var(--line); color: var(--navy); }
+.btn-outline::before { background: var(--navy); }
+@media (hover: hover) { .btn-outline:hover { color: var(--paper); border-color: var(--navy); } }
+
+.room3d { background: var(--sand); position: relative; overflow: hidden; }
+.room3d-inner { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(40px, 6vw, 96px); align-items: center; }
+.room3d-lede { color: var(--muted); font-size: 1.08rem; max-width: 28em; margin: 26px 0 34px; }
+.room3d-steps { list-style: none; margin: 0 0 40px; padding: 0; }
+.room3d-steps li { display: grid; grid-template-columns: 48px 1fr; gap: 12px; padding: 18px 0; border-top: 1px solid var(--line); }
+.room3d-steps li:last-child { border-bottom: 1px solid var(--line); }
+.room3d-steps span { font-family: var(--serif); font-size: 1.5rem; line-height: 1.2; color: var(--copper-deep); }
+.room3d-steps h3 { margin: 0 0 2px; font-weight: 500; font-size: 1.08rem; }
+.room3d-steps p { margin: 0; color: var(--muted); font-size: .95rem; }
+.room3d-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+.room3d-visual { position: relative; }
+.room3d-stage {
+  position: relative; display: grid; place-items: center; width: 100%;
+  aspect-ratio: 5 / 4; padding: 8% 6% 12%;
+  border: 0; border-radius: calc(var(--radius) + 6px);
+  background: radial-gradient(120% 90% at 50% 38%, var(--paper) 0%, #EFE6DA 62%, #E6D9C8 100%);
+  box-shadow: inset 0 0 0 1px rgba(27, 34, 48, .06), 0 50px 90px -50px rgba(27, 34, 48, .45);
+  overflow: hidden; isolation: isolate;
+}
+.room3d-stage::after { /* floor line */
+  content: ""; position: absolute; left: 8%; right: 8%; bottom: 22%; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(27, 34, 48, .14), transparent); z-index: -1;
+}
+.room3d-stage img { width: 100%; height: auto; transition: transform 1.2s var(--ease-out); }
+.room3d-orbit { /* turntable ring: dashes travel around it */
+  position: absolute; left: 12%; width: 76%; bottom: 15%; height: auto; aspect-ratio: 5 / 1; z-index: -1;
+  stroke: rgba(168, 118, 76, .5); stroke-width: 1.5; stroke-dasharray: 3 9; vector-effect: non-scaling-stroke;
+}
+.room3d-orbit ellipse { vector-effect: non-scaling-stroke; }
+.motion .room3d-orbit ellipse { animation: orbit 30s linear infinite; }
+@keyframes orbit { to { stroke-dashoffset: -480; } }
+.room3d-badge {
+  position: absolute; left: 20px; top: 20px; display: inline-flex; align-items: center; gap: 8px;
+  padding: 8px 14px; border-radius: 999px; background: var(--navy); color: var(--paper);
+  font-size: .72rem; font-weight: 500; letter-spacing: .16em; text-transform: uppercase;
+}
+.room3d-badge svg { width: 15px; height: 15px; color: var(--copper); }
+.room3d-hint {
+  position: absolute; right: 20px; bottom: 20px; display: inline-flex; align-items: center; gap: 8px;
+  padding: 10px 16px; border-radius: 999px; background: rgba(253, 254, 251, .9);
+  box-shadow: 0 10px 24px -14px rgba(27, 34, 48, .5);
+  font-size: .85rem; font-weight: 500; color: var(--navy); transition: gap .4s var(--ease-out), background .3s;
+}
+@media (hover: hover) {
+  .room3d-stage:hover img { transform: scale(1.04) rotate(-1deg); }
+  .room3d-stage:hover .room3d-hint { gap: 14px; background: var(--copper); }
+}
+.room3d-credit { margin: 16px 4px 0; font-size: .78rem; color: var(--muted); line-height: 1.5; }
+.room3d-credit a { text-decoration: underline; text-underline-offset: 2px; }
+
+/* Viewer dialog */
+.viewer { position: fixed; inset: 0; z-index: 120; display: grid; place-items: center; padding: clamp(0px, 3vw, 40px); background: rgba(20, 26, 38, .72); opacity: 0; transition: opacity .4s var(--ease); }
+.viewer[hidden] { display: none; }
+.viewer.is-open { opacity: 1; }
+.viewer-panel {
+  position: relative; display: flex; flex-direction: column;
+  width: min(1180px, 100%); height: min(820px, 100%);
+  background: var(--paper); border-radius: 26px; overflow: hidden;
+  box-shadow: 0 60px 120px -40px rgba(0, 0, 0, .6);
+  transform: translateY(24px) scale(.98); transition: transform .6s var(--ease-out);
+}
+.viewer.is-open .viewer-panel { transform: none; }
+.viewer-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; padding: 24px 28px 0; }
+.viewer-kicker { margin: 0 0 4px; font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; color: var(--copper-deep); font-weight: 500; }
+.viewer-title { margin: 0; font-family: var(--serif); font-weight: 500; font-size: clamp(1.8rem, 3vw, 2.5rem); line-height: 1.05; }
+.viewer-title em { color: var(--copper-deep); }
+.viewer-close { flex-shrink: 0; width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--line); background: var(--paper); display: grid; place-items: center; transition: background .3s, color .3s; }
+.viewer-close svg { width: 20px; height: 20px; }
+@media (hover: hover) { .viewer-close:hover { background: var(--navy); color: var(--paper); } }
+.viewer-stage { position: relative; flex: 1; min-height: 0; background: radial-gradient(100% 80% at 50% 40%, var(--paper), var(--sand)); }
+.viewer-stage model-viewer { width: 100%; height: 100%; --poster-color: transparent; --progress-bar-height: 0px; }
+.viewer-status { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 14px; text-align: center; padding: 24px; color: var(--muted); pointer-events: none; transition: opacity .4s; }
+.viewer-status.is-done { opacity: 0; }
+.viewer-status p { margin: 0; max-width: 26em; }
+.viewer-bar { width: 180px; height: 2px; border-radius: 2px; background: var(--line); overflow: hidden; }
+.viewer-bar span { display: block; height: 100%; background: var(--copper); transform-origin: 0 50%; transform: scaleX(0); transition: transform .25s; }
+.viewer-status.is-error .viewer-bar { display: none; }
+.viewer-bottom { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 18px 28px calc(22px + var(--safe-b)); border-top: 1px solid var(--line); }
+.viewer-swatches { display: flex; flex-wrap: wrap; gap: 10px; }
+.swatch { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); padding: 4px; background: var(--paper); transition: border-color .3s, transform .3s var(--ease-out); }
+.swatch i { display: block; width: 100%; height: 100%; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .08); }
+.swatch[aria-checked="true"] { border: 2px solid var(--copper); }
+@media (hover: hover) { .swatch:hover { transform: scale(1.08); } }
+.viewer-ar { display: flex; align-items: center; gap: 14px; text-align: right; }
+.viewer-arhint { margin: 0; font-size: .88rem; color: var(--muted); max-width: 18em; }
+.viewer-ar .btn[hidden] { display: none; }
+.viewer-open .cursor { opacity: 0; }
 
 /* ---------- Appliances ---------- */
 .appliances { background: var(--navy); color: var(--paper); padding: clamp(100px, 12vw, 170px) 0; position: relative; overflow: hidden; }
@@ -485,15 +588,14 @@ em { font-style: italic; color: var(--copper); font-family: var(--serif); font-w
 /* ---------- Footer ---------- */
 .footer { background: var(--navy-3); color: rgba(253, 254, 251, .7); padding: 90px 0 30px; overflow: hidden; }
 .footer-inner { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 40px; padding-bottom: 60px; }
-.footer-brand img { width: 56px; height: auto; margin-bottom: 22px; }
+.footer-brand img { width: 200px; height: auto; margin-bottom: 22px; }
 .footer-brand p { margin: 0; font-family: var(--serif); font-style: italic; font-weight: 500; font-size: 1.35rem; color: var(--copper-soft); line-height: 1.5; }
 .footer-col { display: flex; flex-direction: column; gap: 10px; }
 .footer-col h4 { color: var(--paper); font-weight: 500; font-size: .78rem; letter-spacing: .2em; text-transform: uppercase; margin: 0 0 10px; }
 .footer-col a, .footer-col p { font-size: .95rem; font-weight: 400; margin: 0; transition: color .3s; }
 @media (hover: hover) { .footer-col a:hover { color: var(--copper); } }
-.footer-word { overflow: hidden; padding-top: 10px; padding-bottom: 10px; border-top: 1px solid var(--line-light); }
-.footer-word img { width: 100%; height: auto; opacity: .95; margin-top: 30px; }
-.footer-bottom { display: flex; justify-content: space-between; gap: 20px; padding-top: 26px; font-size: .85rem; color: rgba(253, 254, 251, .45); }
+.footer-bottom { display: flex; justify-content: space-between; gap: 20px; padding-top: 26px; position: relative; font-size: .85rem; color: rgba(253, 254, 251, .45); }
+.footer-bottom::before { content: ""; position: absolute; top: 0; left: var(--gutter); right: var(--gutter); height: 1px; background: var(--line-light); }
 @media (hover: hover) { .footer-bottom a:hover { color: var(--copper); } }
 
 /* ---------- Floating WhatsApp (desktop) ---------- */
@@ -584,7 +686,21 @@ em { font-style: italic; color: var(--copper); font-family: var(--serif); font-w
   .swipe-hint { display: inline-flex; }
   .carousel-progress { margin-top: 32px; }
 
-  .appliances-inner, .visit-inner, .insta-inner { grid-template-columns: 1fr; }
+  .appliances-inner, .visit-inner, .insta-inner, .room3d-inner { grid-template-columns: 1fr; }
+  /* phones: picture sits right under the intro, before the steps */
+  .room3d-inner { gap: 0; }
+  .room3d-copy { display: contents; }
+  .room3d-visual { margin: 0 0 34px; }
+  .room3d-copy > .kicker { order: 1; } .room3d-copy > .section-title { order: 2; } .room3d-lede { order: 3; }
+  .room3d-visual { order: 4; } .room3d-steps { order: 5; } .room3d-actions { order: 6; }
+  .viewer { padding: 0; }
+  .viewer-panel { width: 100%; height: 100%; border-radius: 0; }
+  .viewer-top { padding: calc(14px + env(safe-area-inset-top, 0px)) 18px 0; }
+  .viewer-bottom { flex-direction: column; align-items: stretch; gap: 14px; padding: 14px 18px calc(16px + var(--safe-b)); }
+  .viewer-swatches { justify-content: center; }
+  .viewer-ar { justify-content: center; text-align: center; }
+  .viewer-ar .btn { width: 100%; }
+  .viewer-arhint { max-width: none; }
   .appliances-visual { height: clamp(380px, 100vw, 520px); }
   .enquiry { position: static; }
 
@@ -640,6 +756,14 @@ em { font-style: italic; color: var(--copper); font-family: var(--serif); font-w
   .card { width: 78vw; max-width: 340px; }
   .card h3 { font-size: 1.65rem; }
   .card-end { min-height: auto; aspect-ratio: 4 / 5; }
+
+  .viewer-kicker { letter-spacing: .14em; }
+  .room3d-stage { aspect-ratio: 1 / 1; padding: 14% 4% 18%; }
+  .room3d-badge { left: 14px; top: 14px; }
+  .room3d-hint { right: 14px; bottom: 14px; }
+  .room3d-actions { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  .room3d-actions .btn { width: 100%; }
+  .room3d-lede { margin: 20px 0 26px; }
 
   .appliances { padding: 90px 0; }
   .appliance-list li { gap: 16px; padding: 18px 0; }

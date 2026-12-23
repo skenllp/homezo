@@ -333,11 +333,73 @@
   </div>
 </section>
 
+<!-- ============ SEE IT IN YOUR ROOM (3D / AR) ============ -->
+<section class="section room3d" id="room3d">
+  <div class="wrap room3d-inner">
+    <div class="room3d-copy">
+      <p class="kicker" data-fade>03 · See it in your room</p>
+      <h2 class="section-title" data-split>Try the sofa<br><em>before it arrives.</em></h2>
+      <p class="room3d-lede" data-fade>Turn it around, change the fabric, then use your phone's camera to set it down in your living room at its real size.</p>
+
+      <ul class="room3d-steps" data-stagger>
+        <li><span>01</span><div><h3>Spin it 360°</h3><p>Drag to turn it. Pinch or scroll to look closer.</p></div></li>
+        <li><span>02</span><div><h3>Try five fabrics</h3><p>Champagne, navy, grey, black and pale pink.</p></div></li>
+        <li><span>03</span><div><h3>Place it at true size</h3><p>On Android or iPhone, see if it fits before you visit.</p></div></li>
+      </ul>
+
+      <div class="room3d-actions" data-fade>
+        <button type="button" class="btn btn-dark" data-viewer data-magnetic>View in 3D
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="m3 7 9 5 9-5M12 12v10"/></svg>
+        </button>
+        <a href="#visit" class="btn btn-outline" data-enquire="the velvet sofa I saw in 3D on your website">Ask about this sofa</a>
+      </div>
+    </div>
+
+    <div class="room3d-visual" data-fade>
+      <button type="button" class="room3d-stage" data-viewer data-cursor="Spin" aria-label="Open the 3D sofa viewer">
+        <span class="room3d-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="m3 7 9 5 9-5M12 12v10"/></svg>3D · AR</span>
+        <svg class="room3d-orbit" viewBox="0 0 500 100" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="250" cy="50" rx="246" ry="46"/></svg>
+        <img src="assets/3d/sofa-champagne.webp" width="953" height="556" alt="Curved velvet sofa in champagne fabric on tapered legs" loading="lazy" decoding="async">
+        <span class="room3d-hint">Spin it in 3D <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </button>
+      <p class="room3d-credit">Demo model: <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/GlamVelvetSofa" target="_blank" rel="noopener">Glam Velvet Sofa</a> © Wayfair LLC, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Ask us for 3D views of pieces in the showroom.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 3D viewer (the 3D engine is only downloaded when someone opens this) -->
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-labelledby="viewerTitle" hidden>
+  <div class="viewer-panel">
+    <div class="viewer-top">
+      <div>
+        <p class="viewer-kicker">Demo model · <span id="viewerDims">Loading size…</span></p>
+        <h2 class="viewer-title" id="viewerTitle">Velvet sofa in <em id="viewerFabric">Champagne</em></h2>
+      </div>
+      <button type="button" class="viewer-close" id="viewerClose" aria-label="Close 3D viewer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="viewer-stage" id="viewerStage">
+      <div class="viewer-status" id="viewerStatus" aria-live="polite">
+        <div class="viewer-bar"><span id="viewerBar"></span></div>
+        <p id="viewerMsg">Loading the 3D model…</p>
+      </div>
+    </div>
+    <div class="viewer-bottom">
+      <div class="viewer-swatches" id="viewerSwatches" role="radiogroup" aria-label="Fabric colour"></div>
+      <div class="viewer-ar">
+        <button type="button" class="btn btn-copper" id="viewerAR" hidden>View in your room
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M12 7 7 9.5v5L12 17l5-2.5v-5z"/></svg>
+        </button>
+        <p class="viewer-arhint" id="viewerARHint">Open this page on your phone to place it in your room.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- ============ APPLIANCES ============ -->
 <section class="appliances" id="appliances">
   <div class="wrap appliances-inner">
     <div class="appliances-copy">
-      <p class="kicker kicker-light" data-fade>03 · Home appliances</p>
+      <p class="kicker kicker-light" data-fade>04 · Home appliances</p>
       <h2 class="section-title light" data-split>The quiet things<br>that <em>run a home.</em></h2>
       <p class="appliances-lede" data-fade>The parts of a home you use every day, picked to suit the way your family lives.</p>
 
@@ -375,7 +437,7 @@
 <section class="section why" id="why">
   <div class="wrap">
     <div class="section-head center">
-      <p class="kicker" data-fade>04 · Why Homezo</p>
+      <p class="kicker" data-fade>05 · Why Homezo</p>
       <h2 class="section-title" data-split>Simple to shop.<br><em>Easy to live with.</em></h2>
     </div>
 
@@ -432,7 +494,7 @@
 <section class="visit" id="visit">
   <div class="wrap visit-inner">
     <div class="visit-info">
-      <p class="kicker kicker-light" data-fade>05 · Visit the showroom</p>
+      <p class="kicker kicker-light" data-fade>06 · Visit the showroom</p>
       <h2 class="section-title light" data-split>Come say hello<br><em>in Kunnumpuram.</em></h2>
 
       <dl class="contact-list" data-stagger>
@@ -508,7 +570,7 @@
 <footer class="footer">
   <div class="wrap footer-inner">
     <div class="footer-brand">
-      <img src="assets/mark-white.svg" alt="" aria-hidden="true" width="56" height="46">
+      <img src="assets/logo-horizontal-white.svg" alt="Homezo Furniture &amp; Home Appliances" width="200" height="42">
       <p>Modern living starts here.<br>Designed for every home.</p>
     </div>
     <nav class="footer-col" aria-label="Footer">
@@ -528,9 +590,6 @@
       <h4>Find us</h4>
       <p>Kunnumpuram<br>Malappuram, Kerala</p>
     </div>
-  </div>
-  <div class="wrap footer-word" aria-hidden="true">
-    <img src="assets/wordmark-white.svg" alt="" id="footerWord">
   </div>
   <div class="wrap footer-bottom">
     <span>© <span id="year">2026</span> Homezo Furniture &amp; Home Appliances</span>

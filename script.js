@@ -173,6 +173,156 @@
     $('#mapLoad').addEventListener('click', loadMap);
   }
 
+  // 3D / AR sofa viewer. The 3D engine (~1 MB) and the model (~3 MB) only download when someone asks.
+  const viewer = $('#viewer');
+  if (viewer) {
+    const MV_SRC = 'vendor/model-viewer-umd.min.js';
+    const MODEL = 'assets/3d/glam-velvet-sofa.glb';
+    const SWATCH = { Champagne: '#BFA690', Navy: '#2C4A96', Gray: '#8A8C90', Black: '#1E1E22', 'Pale Pink': '#D9B3AE' };
+    const LABEL = { Gray: 'Grey' };
+    const stage = $('#viewerStage');
+    const status = $('#viewerStatus');
+    const msg = $('#viewerMsg');
+    const bar = $('#viewerBar');
+    const swatches = $('#viewerSwatches');
+    const arBtn = $('#viewerAR');
+    const arHint = $('#viewerARHint');
+    const closeBtn = $('#viewerClose');
+    let mvScript = null;
+    let mv = null;
+    let opener = null;
+    let closeTimer = 0;
+
+    const loadEngine = () => {
+      if (mvScript) return mvScript;
+      mvScript = new Promise((resolve, reject) => {
+        if (window.customElements && customElements.get('model-viewer')) return resolve();
+        const s = document.createElement('script');
+        s.src = MV_SRC;
+        s.onload = () => customElements.whenDefined('model-viewer').then(resolve);
+        s.onerror = () => { mvScript = null; reject(new Error('engine')); };
+        document.head.appendChild(s);
+      });
+      return mvScript;
+    };
+
+    const showError = (text) => {
+      status.classList.remove('is-done');
+      status.classList.add('is-error');
+      msg.textContent = text;
+    };
+
+    const setFabric = (name) => {
+      if (!mv) return;
+      mv.variantName = name;
+      $('#viewerFabric').textContent = LABEL[name] || name;
+      $$('.swatch', swatches).forEach((b) => b.setAttribute('aria-checked', String(b.dataset.name === name)));
+    };
+
+    const onModelLoad = () => {
+      status.classList.add('is-done');
+      const dim = mv.getDimensions();
+      const cm = (v) => Math.round(v * 100);
+      const dims = $('#viewerDims');
+      dims.textContent = `${cm(dim.x)} × ${cm(dim.z)} × ${cm(dim.y)} cm`;
+      dims.title = 'Width × depth × height';
+      const names = mv.availableVariants || [];
+      swatches.innerHTML = '';
+      names.forEach((name) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'swatch';
+        b.dataset.name = name;
+        b.setAttribute('role', 'radio');
+        b.setAttribute('aria-label', LABEL[name] || name);
+        b.title = LABEL[name] || name;
+        b.innerHTML = `<i style="--c:${SWATCH[name] || '#C7C2BA'}"></i>`;
+        b.addEventListener('click', () => setFabric(name));
+        swatches.appendChild(b);
+      });
+      if (names.length) setFabric(names.includes('Champagne') ? 'Champagne' : names[0]);
+      const canAR = !!mv.canActivateAR;
+      arBtn.hidden = !canAR;
+      arHint.textContent = canAR
+        ? 'Point your camera at the floor, then place the sofa.'
+        : 'Open this page on your phone to place it in your room.';
+    };
+
+    const buildViewer = () => {
+      mv = document.createElement('model-viewer');
+      const attrs = {
+        src: MODEL,
+        alt: 'A 3D model of a curved velvet sofa you can turn and zoom',
+        ar: '', 'ar-modes': 'webxr scene-viewer quick-look', 'ar-scale': 'fixed', 'ar-placement': 'floor',
+        'camera-controls': '', 'touch-action': 'none',
+        'camera-orbit': '-28deg 76deg auto', 'max-camera-orbit': 'auto 92deg auto',
+        'shadow-intensity': '1', 'shadow-softness': '0.9', exposure: '1.05', 'environment-image': 'neutral',
+        'interaction-prompt': 'auto', loading: 'eager', reveal: 'auto',
+      };
+      if (motionOK) { attrs['auto-rotate'] = ''; attrs['auto-rotate-delay'] = '1500'; attrs['rotation-per-second'] = '18deg'; }
+      Object.entries(attrs).forEach(([k, v]) => mv.setAttribute(k, v));
+      // Our own AR button lives outside; this hides model-viewer's default one.
+      const hideDefault = document.createElement('span');
+      hideDefault.slot = 'ar-button';
+      hideDefault.style.display = 'none';
+      mv.appendChild(hideDefault);
+      mv.addEventListener('progress', (e) => { bar.style.transform = `scaleX(${e.detail.totalProgress})`; });
+      mv.addEventListener('load', onModelLoad);
+      mv.addEventListener('error', () => showError('The 3D model could not load. Please check your connection and try again.'));
+      mv.addEventListener('ar-status', (e) => {
+        if (e.detail.status === 'failed') arHint.textContent = 'Your phone could not start the camera view. Try Chrome on Android or Safari on iPhone.';
+      });
+      stage.appendChild(mv);
+    };
+
+    const focusables = () => $$('button:not([hidden]), a[href]', viewer).filter((el) => el.offsetParent !== null);
+
+    const openViewer = (e) => {
+      opener = e && e.currentTarget;
+      clearTimeout(closeTimer);
+      viewer.hidden = false;
+      requestAnimationFrame(() => viewer.classList.add('is-open'));
+      body.style.overflow = 'hidden';
+      body.classList.add('viewer-open');
+      closeBtn.focus({ preventScroll: true });
+      if (mv) return;
+      if (location.protocol === 'file:') {
+        showError('The 3D view works once the site is online (or served from a local web server). Opening the file directly blocks it.');
+        return;
+      }
+      loadEngine().then(buildViewer).catch(() => showError('The 3D viewer could not load. Please check your connection and try again.'));
+    };
+
+    const closeViewer = () => {
+      if (viewer.hidden) return;
+      viewer.classList.remove('is-open');
+      body.classList.remove('viewer-open');
+      if (!body.classList.contains('menu-open')) body.style.overflow = '';
+      closeTimer = setTimeout(() => { viewer.hidden = true; }, 420);
+      if (opener) opener.focus({ preventScroll: true });
+    };
+
+    $$('[data-viewer]').forEach((el) => {
+      el.addEventListener('click', openViewer);
+      // Warm up the engine as soon as someone shows intent
+      ['pointerenter', 'touchstart', 'focus'].forEach((ev) => el.addEventListener(ev, () => { if (location.protocol !== 'file:') loadEngine().catch(() => {}); }, { once: true, passive: true }));
+    });
+    closeBtn.addEventListener('click', closeViewer);
+    viewer.addEventListener('click', (e) => { if (e.target === viewer) closeViewer(); });
+    arBtn.addEventListener('click', () => { if (mv) mv.activateAR(); });
+    document.addEventListener('keydown', (e) => {
+      if (viewer.hidden) return;
+      if (e.key === 'Escape') { e.stopPropagation(); closeViewer(); return; }
+      if (e.key === 'Tab') {
+        const f = focusables();
+        if (!f.length) return;
+        const first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+  }
+
   /* ---------------------------------------------------------
      2. Static fallback
      --------------------------------------------------------- */
@@ -217,7 +367,7 @@
     const HOUSE = 'polygon(50% 0%, 100% 28.8%, 100% 100%, 0% 100%, 0% 28.8%)';
     const GROUND = 'polygon(50% 100%, 100% 100%, 100% 100%, 0% 100%, 0% 100%)';
 
-    gsap.set(heroSplit.lines, { yPercent: 115 });
+    gsap.set(heroSplit.lines, { yPercent: 135 });
     gsap.set('[data-hero]', { y: 34, autoAlpha: 0 });
     gsap.set('#houseFrame', { clipPath: GROUND });
     gsap.set('#heroImg', { scale: 1.3 });
@@ -345,7 +495,7 @@
       SplitText.create(el, {
         type: 'lines', mask: 'lines', linesClass: 'split-line', autoSplit: true,
         onSplit: (self) => gsap.from(self.lines, {
-          yPercent: 115, duration: 1.3, ease: 'expo.out', stagger: 0.1,
+          yPercent: 135, duration: 1.3, ease: 'expo.out', stagger: 0.1,
           scrollTrigger: { trigger: el, start: 'top 86%', once: true },
         }),
       });
@@ -476,12 +626,6 @@
       });
     });
 
-    /* ---------- Footer wordmark rises ---------- */
-    gsap.from('#footerWord', {
-      yPercent: 70, ease: 'none',
-      scrollTrigger: { trigger: '.footer-word', start: 'top bottom', end: 'bottom bottom', scrub: true },
-    });
-
     /* ---------- Desktop-only polish: cursor + magnetic buttons ---------- */
     if (fine) {
       const cursor = $('.cursor');
@@ -525,9 +669,12 @@
       });
     }
 
-    // Final measure once everything (images, fonts) has settled
-    window.addEventListener('load', () => ScrollTrigger.refresh());
-    ScrollTrigger.refresh();
+    // Final measure once everything (images, fonts) has settled.
+    // sort() puts triggers in page order, so the pinned row's extra scroll length is counted
+    // before the sections below it are measured (it is created later, inside matchMedia).
+    const remeasure = () => { ScrollTrigger.sort(); ScrollTrigger.refresh(); };
+    window.addEventListener('load', remeasure);
+    remeasure();
   };
 
   // Never leave a visitor stuck behind the preloader
