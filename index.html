@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Homezo | Furniture &amp; Home Appliances, Malappuram</title>
+  <meta name="description" content="Homezo brings furniture and home appliances together under one roof in Kunnumpuram, Malappuram. Modern living starts here.">
+  <meta name="theme-color" content="#1B2230">
+  <meta property="og:title" content="Homezo | Furniture &amp; Home Appliances">
+  <meta property="og:description" content="Modern living starts here. Furniture and home appliances, designed for every home. Kunnumpuram, Malappuram.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Homezo">
+  <meta property="og:locale" content="en_IN">
+  <!-- When the site has a domain, make these two image URLs absolute (https://yourdomain/assets/og-image.jpg) so WhatsApp & Facebook can fetch them. -->
+  <meta property="og:image" content="assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Homezo, Furniture &amp; Home Appliances. Modern living starts here. Kunnumpuram, Malappuram.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="assets/og-image.jpg">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FurnitureStore",
+    "name": "Homezo Furniture & Home Appliances",
+    "alternateName": "Homezo",
+    "description": "Furniture and home appliances under one roof in Kunnumpuram, Malappuram.",
+    "slogan": "Modern living starts here.",
+    "image": "assets/og-image.jpg",
+    "logo": "assets/apple-touch-icon.png",
+    "telephone": ["+91-7034777665", "+91-8943777665"],
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Kunnumpuram",
+      "addressRegion": "Kerala",
+      "addressCountry": "IN"
+    },
+    "areaServed": { "@type": "AdministrativeArea", "name": "Malappuram district, Kerala" },
+    "sameAs": ["https://www.instagram.com/homezofurniture/"],
+    "contactPoint": [{
+      "@type": "ContactPoint",
+      "telephone": "+91-7034777665",
+      "contactType": "sales",
+      "availableLanguage": ["en", "ml"]
+    }]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..500;1,9..144,300..500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="preload" as="image"
+        href="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1000&q=75&auto=format&fit=crop"
+        imagesrcset="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=640&q=75&auto=format&fit=crop 640w, https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1000&q=75&auto=format&fit=crop 1000w, https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1500&q=75&auto=format&fit=crop 1500w"
+        imagesizes="(max-width: 900px) 86vw, 45vw">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    // Animations only take over when motion is welcome; otherwise the page is fully static.
+    (function () {
+      var d = document.documentElement;
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('motion');
+      if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) d.classList.add('fine');
+      // Phones skip the intro screen so content shows immediately (the hero still animates in).
+      if (window.matchMedia('(max-width: 900px)').matches) d.classList.add('no-pre');
+      try { if (sessionStorage.getItem('hz-seen')) d.classList.add('seen'); } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+
+<!-- ============ PRELOADER ============ -->
+<div class="preloader" id="preloader" aria-hidden="true">
+  <div class="pl-inner">
+    <svg class="pl-mark" viewBox="0 0 1170.13 945.77">
+      <path class="pl-line" d="M280.31,213.18c5.16-.42,7.62-3.22,10.43-5.19Q434.71,107.4,578.62,6.76c10.89-7.6,7.09-7.52,18.15.2Q857.41,189,1117.93,371.3c.58.41,1.23.73,1.81,1.14,7.51,5.36,7.54,5.38,2.19,13q-23.09,33-46.23,66c-1.42,2-2.5,4.38-5.49,5.91l-77.73-54.18V840.56c-19.56-5.58-37.7-10.86-55.89-15.9-12.05-3.35-24.13-6.62-36.33-9.37-4.46-1-6-2.95-5.61-7.2.21-2.48,0-5,0-7.51q0-227.22.21-454.44c0-8.58-2.82-13.45-9.68-18.22Q741.06,227.6,597.22,126.8c-9.73-6.81-9.74-6.8-19-.34Q433.42,227.71,288.49,328.8c-6.46,4.49-8.34,9.24-8.33,16.75q.3,228.3.15,456.59c0,2.5-.15,5,0,7.51.28,3.82-1.19,6-5,6.86-30.37,6.83-60.12,15.88-89.88,24.9-.59.18-1.33-.18-2.62-.39V403L104,457.89c-5.89-8.33-11.47-16.18-17-24.06q-17-24.16-33.88-48.37c-5.32-7.62-5.33-7.72,2.22-13,39.34-27.48,78.56-55.12,118.18-82.2,7-4.81,9.47-9.83,9.44-18.21-.31-86.31-.19-172.61-.19-258.91,0-2.51.19-5,0-7.52C182.37,1.47,184-.14,188.23,0c6.45.23,12.91,0,19.37,0h63.48c10,0,9.22-.82,9.23,9.28V213.18Z"/>
+      <path class="pl-line" d="M1170.13,941.21c-5,.28-8.57-1.37-12-3.7-24.24-7.41-48.4-15.06-72.73-22.22a1708.32,1708.32,0,0,0-184.68-43q-66.09-11.76-132.86-18.45c-39.52-3.95-79.19-6.38-118.94-7.64-33.32-1.07-66.6-1.82-99.92-.65-40.42,1.4-80.79,3.34-121.1,7.09-42.44,3.94-84.68,9.15-126.73,16Q222.84,881.49,146,901.43c-39.11,10.08-77.63,22.06-116.15,34-9.4,5-19.85,7-29.84,10.33v-2.15c1.74,1.26,3.19.56,4.79-.48A81.77,81.77,0,0,1,25.67,933c57.39-27.57,116.74-50.13,177.65-68.64a1302,1302,0,0,1,196.55-43.56A1384.59,1384.59,0,0,1,570,807.56q60.72-1,121.19,3.42a1326.8,1326.8,0,0,1,459,120c3.25,1.51,6.44,3.11,9.66,4.68A20.79,20.79,0,0,1,1170.13,941.21Z"/>
+      <path class="pl-win" d="M648.09,522.22c-13.63,0-27.26-.16-40.88.08-5,.09-7-1.49-6.93-6.71q.29-41.36,0-82.69c0-5.12,1.7-6.86,6.84-6.82,27.24.18,54.49,0,81.74.12,7.27,0,7.47.25,7.51,8.22.11,23.62,0,47.25,0,70.88,0,3.57-.12,7.16,0,10.73.17,4.54-1.79,6.31-6.4,6.25C676.05,522.09,662.07,522.21,648.09,522.22Z"/>
+      <path class="pl-win" d="M528,520.38c-13.25,0-26.51.06-39.76,0-7.83-.05-8-.16-8-7.4q-.12-39.71,0-79.4c0-7.81.18-8,7.48-8.05q40.31-.15,80.6,0c7.36,0,7.53.22,7.56,8q.14,39.16,0,78.33c0,8.39-.15,8.45-9.17,8.49C553.82,520.42,540.92,520.38,528,520.38Z"/>
+      <path class="pl-win" d="M526.51,640.7c-13.6,0-27.21-.25-40.8.12-5.79.15-7.26-2-7.22-7.45q.3-40.2,0-80.41c-.05-5.71,2-7.33,7.5-7.28q40.82.35,81.61,0c5.84,0,7.17,2.22,7.13,7.54-.2,26.81-.24,53.61,0,80.41.06,5.78-2,7.28-7.43,7.17C553.72,640.51,540.12,640.7,526.51,640.7Z"/>
+      <path class="pl-win" d="M648.48,640.7c-14,0-27.92-.12-41.88.06-4.48.06-6.34-1.26-6.31-6q.26-41.28,0-82.56c0-4.4,1.16-6.46,6-6.43q41.88.22,83.76,0c4.53,0,6.39,1.5,6.37,6.16-.11,27.52-.17,55,0,82.55,0,5.62-2.57,6.39-7.22,6.33C675.69,640.58,662.08,640.7,648.48,640.7Z"/>
+    </svg>
+    <div class="pl-word"><span>H</span><span>O</span><span>M</span><span>E</span><span class="c">Z</span><span class="c">O</span></div>
+    <div class="pl-meta"><span>Furniture &amp; Home Appliances</span><span class="pl-count"><b id="plCount">0</b>%</span></div>
+  </div>
+</div>
+
+<!-- Cursor (desktop only) -->
+<div class="cursor" aria-hidden="true"><div class="cursor-ring"><span class="cursor-label"></span></div><div class="cursor-dot"></div></div>
+<div class="progress" aria-hidden="true"><span></span></div>
+
+<!-- ============ HEADER ============ -->
+<header class="site-header" id="top">
+  <div class="wrap header-inner">
+    <a href="#top" class="brand" aria-label="Homezo home">
+      <img src="assets/logo-horizontal-white.svg" alt="Homezo, Furniture &amp; Home Appliances" class="brand-light" width="190" height="40">
+      <img src="assets/logo-horizontal-dark.svg" alt="" aria-hidden="true" class="brand-dark" width="190" height="40">
+    </a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <div class="nav-links">
+        <a href="#rooms" class="roll"><span>Rooms</span><span aria-hidden="true">Rooms</span></a>
+        <a href="#pieces" class="roll"><span>Pieces</span><span aria-hidden="true">Pieces</span></a>
+        <a href="#appliances" class="roll"><span>Appliances</span><span aria-hidden="true">Appliances</span></a>
+        <a href="#why" class="roll"><span>Why Homezo</span><span aria-hidden="true">Why Homezo</span></a>
+        <a href="#visit" class="roll"><span>Visit</span><span aria-hidden="true">Visit</span></a>
+      </div>
+      <div class="nav-foot">
+        <a href="tel:+917034777665">+91 70347 77665</a>
+        <a href="https://www.instagram.com/homezofurniture/" target="_blank" rel="noopener">Instagram ↗</a>
+      </div>
+      <a href="https://wa.me/917034777665?text=Hi%20Homezo%2C%20I'd%20like%20to%20know%20more." class="btn btn-copper nav-cta" target="_blank" rel="noopener" data-magnetic>
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="wa"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3Z"/></svg>
+        <span>WhatsApp us</span>
+      </a>
+    </nav>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="hero">
+  <div class="hero-grain" aria-hidden="true"></div>
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
+      <p class="eyebrow" data-hero><span class="dot"></span> Kunnumpuram · Malappuram</p>
+      <h1 class="hero-title" id="heroTitle">Modern living<br>starts <em>here.</em></h1>
+      <p class="hero-lede" data-hero>
+        Furniture and home appliances, chosen to sit well together. Come in, sit down, and take your time. Then take the whole home with you.
+      </p>
+      <div class="hero-actions" data-hero>
+        <a href="#rooms" class="btn btn-copper" data-magnetic>Explore the collection
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href="tel:+917034777665" class="btn btn-ghost" data-magnetic>Call 70347 77665</a>
+      </div>
+      <ul class="hero-points" aria-label="What we offer">
+        <li data-hero><strong>Furniture</strong><span>Living, bedroom, dining, study</span></li>
+        <li data-hero><strong>Appliances</strong><span>Kitchen, laundry, cooling</span></li>
+        <li data-hero><strong>One roof</strong><span>One visit, one conversation</span></li>
+      </ul>
+    </div>
+
+    <div class="hero-visual" id="heroVisual">
+      <svg class="house-outline" viewBox="0 0 400 500" preserveAspectRatio="none" aria-hidden="true">
+        <polygon points="200,1 399,144 399,499 1,499 1,144" pathLength="1"/>
+      </svg>
+      <div class="house-frame" id="houseFrame">
+        <img id="heroImg"
+             src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1000&q=75&auto=format&fit=crop"
+             srcset="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=640&q=75&auto=format&fit=crop 640w, https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1000&q=75&auto=format&fit=crop 1000w, https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1500&q=75&auto=format&fit=crop 1500w"
+             sizes="(max-width: 900px) 86vw, 45vw"
+             alt="A warm, sunlit living room with a leather sofa, lounge chair and plants" fetchpriority="high" width="1000" height="1250">
+      </div>
+      <div class="window-motif" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="hero-tag">
+        <span class="hero-tag-label">Designed for</span>
+        <span class="hero-tag-value">every home.</span>
+      </div>
+    </div>
+  </div>
+  <a href="#rooms" class="scroll-cue" aria-label="Scroll to rooms"><span></span></a>
+</section>
+
+<!-- ============ MARQUEE ============ -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track" id="marqueeTrack">
+    <div class="marquee-group"><span>Sofas</span><i></i><span>Beds</span><i></i><span>Dining Sets</span><i></i><span>Wardrobes</span><i></i><span>Recliners</span><i></i><span>Study Tables</span><i></i><span>Refrigerators</span><i></i><span>Washing Machines</span><i></i><span>Microwaves</span><i></i><span>Kitchen Appliances</span><i></i></div>
+    <div class="marquee-group"><span>Sofas</span><i></i><span>Beds</span><i></i><span>Dining Sets</span><i></i><span>Wardrobes</span><i></i><span>Recliners</span><i></i><span>Study Tables</span><i></i><span>Refrigerators</span><i></i><span>Washing Machines</span><i></i><span>Microwaves</span><i></i><span>Kitchen Appliances</span><i></i></div>
+  </div>
+</div>
+
+<!-- ============ ROOMS ============ -->
+<section class="section rooms" id="rooms">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="kicker" data-fade>01 · Shop by room</p>
+        <h2 class="section-title" data-split>Every room,<br><em>considered.</em></h2>
+      </div>
+      <p class="section-intro" data-fade>From the sofa your family gathers on to the fridge that keeps it fed, start with the room and we'll help with the rest.</p>
+    </div>
+
+    <div class="bento">
+      <a href="#visit" class="tile tile-xl" data-enquire="Living Room furniture" data-cursor="Enquire">
+        <div class="media" data-parallax><img src="https://images.unsplash.com/photo-1540574163026-643ea20ade25?w=1000&q=75&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1540574163026-643ea20ade25?w=600&q=75&auto=format&fit=crop 600w, https://images.unsplash.com/photo-1540574163026-643ea20ade25?w=1000&q=75&auto=format&fit=crop 1000w, https://images.unsplash.com/photo-1540574163026-643ea20ade25?w=1500&q=75&auto=format&fit=crop 1500w" sizes="(max-width: 600px) 92vw, 50vw" alt="Tan leather three-seater sofa" loading="lazy" decoding="async"></div>
+        <div class="tile-body">
+          <span class="tile-num">Living</span>
+          <h3>Sofas, recliners &amp; centre tables</h3>
+          <span class="tile-link">Enquire <svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+        </div>
+      </a>
+      <a href="#visit" class="tile tile-tall" data-enquire="Bedroom furniture" data-cursor="Enquire">
+        <div class="media" data-parallax><img src="https://images.unsplash.com/photo-1615874959474-d609969a20ed?w=800&q=75&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1615874959474-d609969a20ed?w=500&q=75&auto=format&fit=crop 500w, https://images.unsplash.com/photo-1615874959474-d609969a20ed?w=800&q=75&auto=format&fit=crop 800w" sizes="(max-width: 600px) 46vw, 25vw" alt="Calm bedroom with a made bed and pendant light" loading="lazy" decoding="async"></div>
+        <div class="tile-body">
+          <span class="tile-num">Bedroom</span>
+          <h3>Beds, wardrobes &amp; dressers</h3>
+          <span class="tile-link">Enquire <svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+        </div>
+      </a>
+      <a href="#visit" class="tile" data-enquire="Dining sets" data-cursor="Enquire">
+        <div class="media" data-parallax><img src="https://images.unsplash.com/photo-1617806118233-18e1de247200?w=800&q=75&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1617806118233-18e1de247200?w=500&q=75&auto=format&fit=crop 500w, https://images.unsplash.com/photo-1617806118233-18e1de247200?w=800&q=75&auto=format&fit=crop 800w" sizes="(max-width: 600px) 46vw, 25vw" alt="Dining table with green velvet chairs" loading="lazy" decoding="async"></div>
+        <div class="tile-body">
+          <span class="tile-num">Dining</span>
+          <h3>Tables &amp; chairs</h3>
+          <span class="tile-link">Enquire <svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+        </div>
+      </a>
+      <a href="#visit" class="tile" data-enquire="Study and office furniture" data-cursor="Enquire">
+        <div class="media" data-parallax><img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=800&q=75&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=500&q=75&auto=format&fit=crop 500w, https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=800&q=75&auto=format&fit=crop 800w" sizes="(max-width: 600px) 46vw, 25vw" alt="Bright study space with lounge chairs and a floor lamp" loading="lazy" decoding="async"></div>
+        <div class="tile-body">
+          <span class="tile-num">Study</span>
+          <h3>Desks &amp; seating</h3>
+          <span class="tile-link">Enquire <svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+        </div>
+      </a>
+      <a href="#appliances" class="tile tile-wide" data-cursor="View">
+        <div class="media" data-parallax><img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?w=1000&q=75&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1556911220-bff31c812dba?w=600&q=75&auto=format&fit=crop 600w, https://images.unsplash.com/photo-1556911220-bff31c812dba?w=1000&q=75&auto=format&fit=crop 1000w" sizes="(max-width: 600px) 92vw, 50vw" alt="Modern kitchen with built-in microwave and oven" loading="lazy" decoding="async"></div>
+        <div class="tile-body">
+          <span class="tile-num">Kitchen</span>
+          <h3>Appliances that work as hard as you do</h3>
+          <span class="tile-link">See appliances <svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+        </div>
+      </a>
+      <a href="#visit" class="tile tile-wide tile-cta" data-cursor="Ask us">
+        <div class="window-motif window-motif--static" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <div class="tile-body">
+          <span class="tile-num">Can't see it here?</span>
+          <h3>Tell us what your home needs, and we'll find the right piece.</h3>
+          <span class="tile-link">Send an enquiry <svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STATEMENT ============ -->
+<section class="statement" id="statement">
+  <div class="wrap statement-inner">
+    <img src="assets/mark-dark.svg" alt="" aria-hidden="true" class="statement-mark" data-fade width="64" height="52">
+    <p class="statement-text" id="statementText">
+      A home isn't bought piece by piece from ten different shops. At <strong>Homezo</strong>, the sofa, the bed, the dining table and the appliances that keep it running are all under one roof, so <em>everything fits.</em>
+    </p>
+  </div>
+</section>
+
+<!-- ============ FEATURED PIECES ============ -->
+<section class="pieces" id="pieces">
+  <div class="pieces-pin" id="piecesPin">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="kicker" data-fade>02 · In the showroom</p>
+          <h2 class="section-title" data-split>Pieces worth<br><em>coming home to.</em></h2>
+        </div>
+        <div class="carousel-ctrl" data-fade>
+          <span class="swipe-hint">Swipe <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          <button class="round-btn" data-dir="-1" aria-label="Previous pieces"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+          <button class="round-btn" data-dir="1" aria-label="Next pieces"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="carousel" id="carousel">
+      <div class="carousel-track" id="carouselTrack">
+        <article class="card" data-cursor="Ask">
+          <div class="card-img"><img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=800&q=75&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=480&q=75&auto=format&fit=crop 480w, https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=800&q=75&auto=format&fit=crop 800w" sizes="(max-width: 600px) 80vw, 30vw" alt="Emerald velvet sofa on tapered legs" loading="lazy" decoding="async"></div>
+          <div class="card-body">
+            <span class="card-cat"><b>01</b> Living · Sofa</span>
+            <h3>The Velvet Three-Seater</h3>
+            <p>Deep seats, tapered legs, and a colour that holds the room together.</p>
+            <button class="card-btn" data-enquire="Velvet three-seater sofa">Ask on WhatsApp</button>
+          </div>
+        </article>
+        <article class="card" data-cursor="Ask">
+          <div class="card-img"><img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=800&q=75&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=480&q=75&auto=format&fit=crop 480w, https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=800&q=75&auto=format&fit=crop 800w" sizes="(max-width: 600px) 80vw, 30vw" alt="Mustard accent armchair beside a brass floor lamp" loading="lazy" decoding="async"></div>
+          <div class="card-body">
+            <span class="card-cat"><b>02</b> Living · Accent chair</span>
+            <h3>The Reading Armchair</h3>
+            <p>A bright corner seat for slow mornings and long books.</p>
+            <button class="card-btn" data-enquire="Accent armchair">Ask on WhatsApp</button>
+          </div>
+        </article>
+        <article class="card" data-cursor="Ask">
+          <div class="card-img"><img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=800&q=75&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=480&q=75&auto=format&fit=crop 480w, https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=800&q=75&auto=format&fit=crop 800w" sizes="(max-width: 600px) 80vw, 30vw" alt="Upholstered bed with tufted headboard and bench" loading="lazy" decoding="async"></div>
+          <div class="card-body">
+            <span class="card-cat"><b>03</b> Bedroom · Bed</span>
+            <h3>The Tufted King Bed</h3>
+            <p>A tall, padded headboard and room to stretch out.</p>
+            <button class="card-btn" data-enquire="Tufted king bed">Ask on WhatsApp</button>
+          </div>
+        </article>
+        <article class="card" data-cursor="Ask">
+          <div class="card-img"><img src="https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?w=800&q=75&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?w=480&q=75&auto=format&fit=crop 480w, https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?w=800&q=75&auto=format&fit=crop 800w" sizes="(max-width: 600px) 80vw, 30vw" alt="Grey upholstered dining chair with wooden legs" loading="lazy" decoding="async"></div>
+          <div class="card-body">
+            <span class="card-cat"><b>04</b> Dining · Chair</span>
+            <h3>The Wingback Dining Chair</h3>
+            <p>Soft upholstery on solid wood, built for long family dinners.</p>
+            <button class="card-btn" data-enquire="Wingback dining chair">Ask on WhatsApp</button>
+          </div>
+        </article>
+        <article class="card" data-cursor="Ask">
+          <div class="card-img"><img src="https://images.unsplash.com/photo-1631679706909-1844bbd07221?w=800&q=75&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1631679706909-1844bbd07221?w=480&q=75&auto=format&fit=crop 480w, https://images.unsplash.com/photo-1631679706909-1844bbd07221?w=800&q=75&auto=format&fit=crop 800w" sizes="(max-width: 600px) 80vw, 30vw" alt="Cream living room with a boucle sofa and round coffee table" loading="lazy" decoding="async"></div>
+          <div class="card-body">
+            <span class="card-cat"><b>05</b> Living · Set</span>
+            <h3>The Soft Neutral Lounge</h3>
+            <p>Curved shapes and warm whites for a calm, open living room.</p>
+            <button class="card-btn" data-enquire="Neutral lounge set">Ask on WhatsApp</button>
+          </div>
+        </article>
+        <article class="card" data-cursor="Ask">
+          <div class="card-img"><img src="https://images.unsplash.com/photo-1592078615290-033ee584e267?w=800&q=75&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1592078615290-033ee584e267?w=480&q=75&auto=format&fit=crop 480w, https://images.unsplash.com/photo-1592078615290-033ee584e267?w=800&q=75&auto=format&fit=crop 800w" sizes="(max-width: 600px) 80vw, 30vw" alt="Black moulded chair with beech legs" loading="lazy" decoding="async"></div>
+          <div class="card-body">
+            <span class="card-cat"><b>06</b> Study · Chair</span>
+            <h3>The Everyday Chair</h3>
+            <p>Light, sturdy and easy to move, for the desk or the dining table.</p>
+            <button class="card-btn" data-enquire="Everyday chair">Ask on WhatsApp</button>
+          </div>
+        </article>
+        <a href="#visit" class="card card-end" data-cursor="Visit">
+          <span class="card-end-kicker">And plenty more</span>
+          <span class="card-end-title">See the full range <em>in person.</em></span>
+          <span class="card-end-link">Plan a visit <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+      </div>
+    </div>
+    <div class="wrap"><div class="carousel-progress" aria-hidden="true"><span id="carouselBar"></span></div></div>
+  </div>
+</section>
+
+<!-- ============ APPLIANCES ============ -->
+<section class="appliances" id="appliances">
+  <div class="wrap appliances-inner">
+    <div class="appliances-copy">
+      <p class="kicker kicker-light" data-fade>03 · Home appliances</p>
+      <h2 class="section-title light" data-split>The quiet things<br>that <em>run a home.</em></h2>
+      <p class="appliances-lede" data-fade>The parts of a home you use every day, picked to suit the way your family lives.</p>
+
+      <ul class="appliance-list" data-stagger>
+        <li>
+          <span class="al-icon"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M6 10h12M9 5v2M9 13v3"/></svg></span>
+          <div><h3>Refrigerators</h3><p>Single door, double door and side-by-side.</p></div>
+        </li>
+        <li>
+          <span class="al-icon"><svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><circle cx="12" cy="13" r="5"/><path d="M8 5h1M11 5h1"/></svg></span>
+          <div><h3>Washing machines</h3><p>Front load and top load, for every family size.</p></div>
+        </li>
+        <li>
+          <span class="al-icon"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><rect x="5" y="8" width="10" height="8" rx="1"/><path d="M18 9v.01M18 12v.01M18 15v.01"/></svg></span>
+          <div><h3>Kitchen appliances</h3><p>Microwaves, cooktops, mixers and more.</p></div>
+        </li>
+      </ul>
+      <a href="#visit" class="btn btn-copper" data-enquire="Home appliances" data-fade data-magnetic>Ask about appliances
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+
+    <div class="appliances-visual">
+      <figure class="ap-img ap-img-1" data-reveal>
+        <div class="media" data-parallax="12"><img src="https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?w=900&q=75&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?w=500&q=75&auto=format&fit=crop 500w, https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?w=900&q=75&auto=format&fit=crop 900w" sizes="(max-width: 900px) 70vw, 34vw" alt="Front-load washing machine in a bright laundry nook" loading="lazy" decoding="async"></div>
+      </figure>
+      <figure class="ap-img ap-img-2" data-reveal data-float>
+        <div class="media" data-parallax="8"><img src="https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?w=700&q=75&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?w=400&q=75&auto=format&fit=crop 400w, https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?w=700&q=75&auto=format&fit=crop 700w" sizes="(max-width: 900px) 45vw, 22vw" alt="Retro mint refrigerator beside plants" loading="lazy" decoding="async"></div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHY ============ -->
+<section class="section why" id="why">
+  <div class="wrap">
+    <div class="section-head center">
+      <p class="kicker" data-fade>04 · Why Homezo</p>
+      <h2 class="section-title" data-split>Simple to shop.<br><em>Easy to live with.</em></h2>
+    </div>
+
+    <div class="pillars" data-stagger>
+      <div class="pillar">
+        <span class="pillar-line" aria-hidden="true"></span>
+        <span class="pillar-n">01</span>
+        <h3>Everything under one roof</h3>
+        <p>Furniture and appliances in one showroom, so the whole home comes together in one visit.</p>
+      </div>
+      <div class="pillar">
+        <span class="pillar-line" aria-hidden="true"></span>
+        <span class="pillar-n">02</span>
+        <h3>See it, sit on it</h3>
+        <p>Feel the fabric, test the recliner, open the fridge door. Decide in person, not from a thumbnail.</p>
+      </div>
+      <div class="pillar">
+        <span class="pillar-line" aria-hidden="true"></span>
+        <span class="pillar-n">03</span>
+        <h3>Honest guidance</h3>
+        <p>Tell us about your space and budget. We'll help you choose what fits, with no pressure.</p>
+      </div>
+      <div class="pillar">
+        <span class="pillar-line" aria-hidden="true"></span>
+        <span class="pillar-n">04</span>
+        <h3>Order your way</h3>
+        <p>Walk in, call, or send a message on WhatsApp or Instagram, whatever is easiest for you.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INSTAGRAM ============ -->
+<section class="insta">
+  <div class="wrap insta-inner">
+    <div class="insta-copy">
+      <p class="kicker" data-fade>Follow along</p>
+      <h2 class="section-title" data-split>New arrivals land on<br><em>Instagram first.</em></h2>
+      <a href="https://www.instagram.com/homezofurniture/" class="btn btn-dark" target="_blank" rel="noopener" data-fade data-magnetic>
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="ig"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg>
+        @homezofurniture
+      </a>
+    </div>
+    <div class="insta-grid" data-stagger>
+      <a href="https://www.instagram.com/homezofurniture/" target="_blank" rel="noopener" class="ig-tile" data-cursor="Follow"><img src="https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?w=500&q=70&auto=format&fit=crop" alt="Boho living room with leather sofa and pink lounge chairs" loading="lazy" decoding="async"></a>
+      <a href="https://www.instagram.com/homezofurniture/" target="_blank" rel="noopener" class="ig-tile" data-cursor="Follow"><img src="https://images.unsplash.com/photo-1618220179428-22790b461013?w=500&q=70&auto=format&fit=crop" alt="Orange armchair with plants and a gold side table" loading="lazy" decoding="async"></a>
+      <a href="https://www.instagram.com/homezofurniture/" target="_blank" rel="noopener" class="ig-tile" data-cursor="Follow"><img src="https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=500&q=70&auto=format&fit=crop" alt="White tufted accent chair" loading="lazy" decoding="async"></a>
+      <a href="https://www.instagram.com/homezofurniture/" target="_blank" rel="noopener" class="ig-tile" data-cursor="Follow"><img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=500&q=70&auto=format&fit=crop" alt="Light living room with sectional sofa and round table" loading="lazy" decoding="async"></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VISIT / CONTACT ============ -->
+<section class="visit" id="visit">
+  <div class="wrap visit-inner">
+    <div class="visit-info">
+      <p class="kicker kicker-light" data-fade>05 · Visit the showroom</p>
+      <h2 class="section-title light" data-split>Come say hello<br><em>in Kunnumpuram.</em></h2>
+
+      <dl class="contact-list" data-stagger>
+        <div>
+          <dt>Showroom</dt>
+          <dd>Homezo Furniture &amp; Home Appliances<br>Kunnumpuram, Malappuram, Kerala</dd>
+        </div>
+        <div>
+          <dt>Call</dt>
+          <dd><a href="tel:+917034777665">+91 70347 77665</a><br><a href="tel:+918943777665">+91 89437 77665</a></dd>
+        </div>
+        <div>
+          <dt>Message</dt>
+          <dd><a href="https://wa.me/917034777665" target="_blank" rel="noopener">WhatsApp</a> · <a href="https://www.instagram.com/homezofurniture/" target="_blank" rel="noopener">Instagram DM</a></dd>
+        </div>
+      </dl>
+
+      <div class="map" id="map" data-reveal>
+        <!-- The map loads on its own on desktop; on phones it waits for a tap to save data. -->
+        <iframe title="Map showing Kunnumpuram, Malappuram" data-src="https://maps.google.com/maps?q=Kunnumpuram%2C%20Malappuram%2C%20Kerala&z=14&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <div class="map-card">
+          <span class="map-pin" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.6"/></svg>
+          </span>
+          <span class="map-card-title">Kunnumpuram, Malappuram</span>
+          <span class="map-card-sub">Kerala, India</span>
+          <span class="map-card-actions">
+            <button type="button" class="map-load" id="mapLoad">Show map here</button>
+            <a class="map-go" href="https://www.google.com/maps/search/?api=1&query=Kunnumpuram%2C%20Malappuram%2C%20Kerala" target="_blank" rel="noopener">Open in Google Maps ↗</a>
+          </span>
+        </div>
+        <a class="map-open" href="https://www.google.com/maps/search/?api=1&query=Kunnumpuram%2C%20Malappuram%2C%20Kerala" target="_blank" rel="noopener">Open in Maps ↗</a>
+      </div>
+    </div>
+
+    <form class="enquiry" id="enquiry" novalidate data-fade>
+      <h3>Send an enquiry</h3>
+      <p class="enquiry-sub">Tell us what you're looking for. This opens WhatsApp with your message ready to send.</p>
+
+      <label class="field">
+        <span>Your name</span>
+        <input type="text" name="name" autocomplete="name" required placeholder="e.g. Fathima" enterkeyhint="next">
+      </label>
+      <label class="field">
+        <span>Phone (optional)</span>
+        <input type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="+91" enterkeyhint="next">
+      </label>
+      <fieldset class="field">
+        <legend>I'm interested in</legend>
+        <div class="chips">
+          <label><input type="checkbox" name="interest" value="Living room"><span>Living room</span></label>
+          <label><input type="checkbox" name="interest" value="Bedroom"><span>Bedroom</span></label>
+          <label><input type="checkbox" name="interest" value="Dining"><span>Dining</span></label>
+          <label><input type="checkbox" name="interest" value="Study"><span>Study</span></label>
+          <label><input type="checkbox" name="interest" value="Appliances"><span>Appliances</span></label>
+        </div>
+      </fieldset>
+      <label class="field">
+        <span>Message</span>
+        <textarea name="message" rows="3" placeholder="Room size, colours you like, budget…"></textarea>
+      </label>
+      <button type="submit" class="btn btn-copper btn-block">Send on WhatsApp
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+      <p class="form-error" id="formError" role="alert"></p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <img src="assets/mark-white.svg" alt="" aria-hidden="true" width="56" height="46">
+      <p>Modern living starts here.<br>Designed for every home.</p>
+    </div>
+    <nav class="footer-col" aria-label="Footer">
+      <h4>Explore</h4>
+      <a href="#rooms">Rooms</a>
+      <a href="#pieces">Pieces</a>
+      <a href="#appliances">Appliances</a>
+      <a href="#visit">Visit</a>
+    </nav>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <a href="tel:+917034777665">+91 70347 77665</a>
+      <a href="tel:+918943777665">+91 89437 77665</a>
+      <a href="https://www.instagram.com/homezofurniture/" target="_blank" rel="noopener">@homezofurniture</a>
+    </div>
+    <div class="footer-col">
+      <h4>Find us</h4>
+      <p>Kunnumpuram<br>Malappuram, Kerala</p>
+    </div>
+  </div>
+  <div class="wrap footer-word" aria-hidden="true">
+    <img src="assets/wordmark-white.svg" alt="" id="footerWord">
+  </div>
+  <div class="wrap footer-bottom">
+    <span>© <span id="year">2026</span> Homezo Furniture &amp; Home Appliances</span>
+    <a href="#top" data-top>Back to top ↑</a>
+  </div>
+</footer>
+
+<!-- Floating WhatsApp (desktop) -->
+<a href="https://wa.me/917034777665?text=Hi%20Homezo%2C%20I'd%20like%20to%20know%20more." class="fab" target="_blank" rel="noopener" aria-label="Chat with Homezo on WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3Z"/></svg>
+</a>
+
+<!-- Mobile action bar -->
+<div class="action-bar" aria-label="Quick contact">
+  <a href="tel:+917034777665" class="ab-call">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></svg>
+    Call
+  </a>
+  <a href="https://wa.me/917034777665?text=Hi%20Homezo%2C%20I'd%20like%20to%20know%20more." target="_blank" rel="noopener" class="ab-wa">
+    <svg viewBox="0 0 24 24" aria-hidden="true" class="wa"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3Z"/></svg>
+    WhatsApp us
+  </a>
+</div>
+
+<script src="vendor/gsap.min.js" defer></script>
+<script src="vendor/ScrollTrigger.min.js" defer></script>
+<script src="vendor/SplitText.min.js" defer></script>
+<script src="vendor/lenis.min.js" defer></script>
+<script src="script.js" defer></script>
+</body>
+</html>
